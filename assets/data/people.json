@@ -1351238,6 +1351238,52 @@
       "lastVerifiedDate": "2026-04-03",
       "verificationStatus": "pipeline",
       "notes": ""
+    },
+    {
+      "id": "tim-cook",
+      "canonicalName": "COOK, TIM",
+      "displayName": "Tim Cook",
+      "aliases": ["Tim Cook"],
+      "fecContributorId": null,
+      "fecSearchNames": ["COOK, TIM", "COOK, TIMOTHY"],
+      "associatedEntityIds": ["apple"],
+      "rolesByEntity": {
+        "apple": {
+          "role": "CEO",
+          "startYear": 2011,
+          "endYear": null,
+          "benefitBasis": "executive",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high"
+        }
+      },
+      "lastVerifiedDate": "2026-04-16",
+      "verificationStatus": "manual",
+      "notes": "Needs hydration via people pipeline for personal donation data"
+    },
+    {
+      "id": "chris-kempczinski",
+      "canonicalName": "KEMPCZINSKI, CHRIS",
+      "displayName": "Chris Kempczinski",
+      "aliases": ["Chris Kempczinski"],
+      "fecContributorId": null,
+      "fecSearchNames": ["KEMPCZINSKI, CHRIS", "KEMPCZINSKI, CHRISTOPHER"],
+      "associatedEntityIds": ["mcdonalds"],
+      "rolesByEntity": {
+        "mcdonalds": {
+          "role": "CEO",
+          "startYear": 2019,
+          "endYear": null,
+          "benefitBasis": "executive",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high"
+        }
+      },
+      "lastVerifiedDate": "2026-04-16",
+      "verificationStatus": "manual",
+      "notes": "Needs hydration via people pipeline for personal donation data"
     }
   ]
 }
