@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "totalPeople": 1046,
-    "updatedAt": "2026-04-20",
+    "totalPeople": 1054,
+    "updatedAt": "2026-04-21",
     "formatVersion": "1.3",
     "description": "Individual executive and donor records for personal FEC contribution tracking. Separate from corporate PAC data in entities.json.",
-    "source": "FEC bulk individual contributions (by_date files) for donor ranking, with entity matching and any existing Schedule A API hydration preserved when available.",
+    "source": "FEC bulk individual contributions (by_date files) for donor ranking and hydration, with committee metadata joined from local cm master files.",
     "cyclesScanned": [
       2016,
       2018,
@@ -42,8 +42,8 @@
     },
     "duplicateKeysCollapsed": 0,
     "duplicateDisplayNamesCollapsed": 3,
-    "linkedPeople": 91,
-    "uniqueEntityIds": 76,
+    "linkedPeople": 108,
+    "uniqueEntityIds": 79,
     "forwardReferencedEntityIds": [
       "baupost-group",
       "bigelow-aerospace",
@@ -51,11 +51,36 @@
       "pritzker-group"
     ],
     "hydrationStatus": "partial",
-    "hydratedPeople": 1027,
+    "hydratedPeople": 1035,
+    "partyResolutionMethod": "committee.party when present, then curated committee-id overrides for obvious partisan PACs, then limited committee-name overrides for ACTBLUE/WINRED.",
+    "bulkHydrationCycles": [
+      2016,
+      2018,
+      2020,
+      2022,
+      2024,
+      2026
+    ],
+    "bulkHydrationDate": "2026-04-21",
+    "bulkHydrationSelectedPeople": 8,
+    "bulkHydrationHydratedPeople": 8,
+    "bulkHydrationMissingPeople": 0,
+    "bulkHydrationSearchNames": 20,
+    "bulkHydrationMatchedLines": 665,
+    "bulkHydrationIncludedRows": 619,
+    "bulkHydrationExcludedMemoRows": 34,
+    "committeeMasterFiles": [
+      "cm 2.txt",
+      "cm 3.txt",
+      "cm 4.txt",
+      "cm 5.txt",
+      "cm.txt",
+      "cm 6.txt"
+    ],
     "entityLinkMode": "v2-canonical",
     "liveEntityLinkMode": "v1-live-only",
-    "liveLinkedPeople": 87,
-    "liveUniqueEntityIds": 72,
+    "liveLinkedPeople": 104,
+    "liveUniqueEntityIds": 75,
     "deferredEntityLinkCount": 4,
     "deferredForwardReferencedEntityIds": [
       "baupost-group",
@@ -12484,8 +12509,10 @@
       "id": "stephen-a-schwarzman",
       "canonicalName": "SCHWARZMAN, STEPHEN A",
       "displayName": "Stephen A Schwarzman",
+      "commonName": "Stephen Schwarzman",
       "aliases": [
-        "Stephen A Schwarzman"
+        "Stephen A Schwarzman",
+        "Stephen Schwarzman"
       ],
       "fecContributorId": null,
       "fecSearchNames": [
@@ -12501,7 +12528,9 @@
           "endYear": null,
           "benefitBasis": "founder_stake",
           "isCurrent": true,
-          "ownershipPct": null
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Blackstones official bio identifies Schwarzman as Chairman, CEO and Co-Founder and says he has been involved since founding in 1985."
         }
       },
       "primaryState": "NY",
@@ -16709,7 +16738,9 @@
           "endYear": 2024,
           "benefitBasis": "founder_stake",
           "isCurrent": false,
-          "ownershipPct": null
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Jim Simons founded Renaissance Technologies in 1982; mark historical after his 2024 death."
         }
       },
       "primaryState": "NY",
@@ -40497,8 +40528,21 @@
       "fecSearchNames": [
         "RICKETTS, MARLENE"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "td-ameritrade"
+      ],
+      "rolesByEntity": {
+        "td-ameritrade": {
+          "role": "Ricketts Family Matriarch / Founder Family",
+          "startYear": 1975,
+          "endYear": 2020,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Joe Ricketts founded Ameritrade/TD Ameritrade and Forbes reported the Ricketts family owned just under 12% before the Charles Schwab acquisition; mark historical because Schwab acquired TD Ameritrade in 2020 and the platform shut down in 2024."
+        }
+      },
       "primaryState": "NE",
       "primaryEmployer": "N/A",
       "primaryOccupation": "RETIRED",
@@ -42476,8 +42520,10 @@
       "id": "linda-e-mcmahon",
       "canonicalName": "MCMAHON, LINDA E",
       "displayName": "Linda E Mcmahon",
+      "commonName": "Linda McMahon",
       "aliases": [
-        "Linda E Mcmahon"
+        "Linda E Mcmahon",
+        "Linda McMahon"
       ],
       "fecContributorId": null,
       "fecSearchNames": [
@@ -80513,8 +80559,32 @@
       "fecSearchNames": [
         "MURDOCH, KATHRYN"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "fox-corporation",
+        "news-corp"
+      ],
+      "rolesByEntity": {
+        "fox-corporation": {
+          "role": "Former Murdoch Family Trust Beneficiary Household",
+          "startYear": null,
+          "endYear": 2025,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Kathryn Murdoch is married to James Murdoch. Fox/News Corp announced in September 2025 that James and other departing beneficiaries would cease to be beneficiaries of trusts holding FOX or News Corp shares, so this is historical, not a current control link."
+        },
+        "news-corp": {
+          "role": "Former Murdoch Family Trust Beneficiary Household",
+          "startYear": null,
+          "endYear": 2025,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Kathryn Murdoch is married to James Murdoch. Fox/News Corp announced in September 2025 that James and other departing beneficiaries would cease to be beneficiaries of trusts holding FOX or News Corp shares, so this is historical, not a current control link."
+        }
+      },
       "primaryState": "NY",
       "primaryEmployer": "QUADRIVIUM",
       "primaryOccupation": "PRESIDENT",
@@ -81281,11 +81351,13 @@
       "rolesByEntity": {
         "netflix": {
           "role": "Co-Founder & Executive Chairman",
-          "startYear": 2023,
-          "endYear": null,
+          "startYear": 1997,
+          "endYear": 2026,
           "benefitBasis": "founder_stake",
           "isCurrent": true,
-          "ownershipPct": null
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Hastings co-founded Netflix and remains executive chair until the June 2026 annual meeting; mark current for this April 2026 pass and review after the board transition."
         }
       },
       "primaryState": "CA",
@@ -111786,8 +111858,21 @@
       "fecSearchNames": [
         "STRYKER, JON"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "stryker"
+      ],
+      "rolesByEntity": {
+        "stryker": {
+          "role": "Stryker Family Heir / Shareholder",
+          "startYear": null,
+          "endYear": null,
+          "benefitBasis": "family_control",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Jon Stryker is a billionaire heir to the Stryker Corporation fortune; the family wealth is tied to the medical technology company founded by Homer Stryker."
+        }
+      },
       "primaryState": "NY",
       "primaryEmployer": "SELF-EMPLOYED",
       "primaryOccupation": "ARCHITECT",
@@ -114795,8 +114880,21 @@
       "fecSearchNames": [
         "SIMONS, MARILYN"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "renaissance-technologies"
+      ],
+      "rolesByEntity": {
+        "renaissance-technologies": {
+          "role": "Spouse of Founder / Simons Family",
+          "startYear": 1982,
+          "endYear": 2024,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Marilyn Simons was James Simons spouse; Jim Simons founded Renaissance Technologies and remained tied to the firm until his 2024 death. Mark historical after 2024."
+        }
+      },
       "primaryState": "NY",
       "primaryEmployer": "THE SIMONS FOUNDATION",
       "primaryOccupation": "PRESIDENT",
@@ -119226,8 +119324,21 @@
       "fecSearchNames": [
         "BALLMER, CONNIE"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "microsoft"
+      ],
+      "rolesByEntity": {
+        "microsoft": {
+          "role": "Spouse of Major Individual Shareholder",
+          "startYear": null,
+          "endYear": null,
+          "benefitBasis": "family_control",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Connie Ballmer is Steve Ballmers spouse and Ballmer Group co-founder; Steve Ballmers Microsoft stake is reported as a material family wealth source."
+        }
+      },
       "primaryState": "WA",
       "primaryEmployer": "BALLMER GROUP",
       "primaryOccupation": "CO-FOUNDER AND CEO",
@@ -124932,8 +125043,21 @@
       "fecSearchNames": [
         "STRYKER, PAT"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "stryker"
+      ],
+      "rolesByEntity": {
+        "stryker": {
+          "role": "Stryker Family Heir / Shareholder",
+          "startYear": null,
+          "endYear": null,
+          "benefitBasis": "family_control",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Pat Stryker is a billionaire heir to the Stryker Corporation fortune; Forbes identifies her grandfather as Stryker Corp founder Homer Stryker."
+        }
+      },
       "primaryState": "CO",
       "primaryEmployer": "SELF-EMPLOYED",
       "primaryOccupation": "PHILANTHROPIST",
@@ -153895,8 +154019,21 @@
       "fecSearchNames": [
         "QUILLIN, PATTY"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "netflix"
+      ],
+      "rolesByEntity": {
+        "netflix": {
+          "role": "Spouse of Co-Founder / Founder-Stake Holder",
+          "startYear": null,
+          "endYear": null,
+          "benefitBasis": "family_control",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Patricia Quillin is Reed Hastings spouse; Hastings co-founded Netflix, remained executive chair into 2026, and retains shareholder exposure even as he steps down from the board in June 2026."
+        }
+      },
       "primaryState": "CA",
       "primaryEmployer": "N/A",
       "primaryOccupation": "PHILANTHROPIST",
@@ -349762,8 +349899,32 @@
       "fecSearchNames": [
         "MURDOCH, JAMES"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "fox-corporation",
+        "news-corp"
+      ],
+      "rolesByEntity": {
+        "fox-corporation": {
+          "role": "Former Murdoch Family Trust Beneficiary",
+          "startYear": null,
+          "endYear": 2025,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Fox/News Corp announced in September 2025 that James Murdoch and other departing beneficiaries would cease to be beneficiaries of trusts holding FOX or News Corp shares and receive cash consideration."
+        },
+        "news-corp": {
+          "role": "Former Murdoch Family Trust Beneficiary",
+          "startYear": null,
+          "endYear": 2025,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Fox/News Corp announced in September 2025 that James Murdoch and other departing beneficiaries would cease to be beneficiaries of trusts holding FOX or News Corp shares and receive cash consideration."
+        }
+      },
       "primaryState": "NY",
       "primaryEmployer": "LUPA SYSTEMS LLC",
       "primaryOccupation": "CEO",
@@ -493551,20 +493712,24 @@
       ],
       "rolesByEntity": {
         "fox-corporation": {
-          "role": "Chairman Emeritus",
-          "startYear": 2023,
-          "endYear": null,
-          "benefitBasis": "executive",
+          "role": "Chairman Emeritus / Former Controlling Family Trust Figure",
+          "startYear": 2019,
+          "endYear": 2025,
+          "benefitBasis": "family_control",
           "isCurrent": false,
-          "ownershipPct": null
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Rupert Murdoch is Chairman Emeritus; September 2025 trust resolution shifted voting control over FOX/News Corp trust-held shares solely to Lachlan, so Rupert is retained as a historical family-control link."
         },
         "news-corp": {
-          "role": "Public Figure",
-          "startYear": null,
-          "endYear": null,
-          "benefitBasis": "weak",
-          "isCurrent": true,
-          "ownershipPct": null
+          "role": "Chairman Emeritus / Former Controlling Family Trust Figure",
+          "startYear": 2013,
+          "endYear": 2025,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Rupert Murdoch is Chairman Emeritus; September 2025 trust resolution shifted voting control over FOX/News Corp trust-held shares solely to Lachlan, so Rupert is retained as a historical family-control link."
         }
       },
       "primaryState": "NY",
@@ -564472,7 +564637,9 @@
       "fecSearchNames": [
         "CAMPION, TOM"
       ],
-      "associatedEntityIds": [],
+      "associatedEntityIds": [
+        "zumiez"
+      ],
       "rolesByEntity": {},
       "primaryState": "WA",
       "primaryEmployer": "ZUMIEZ",
@@ -687763,8 +687930,16 @@
       "fecSearchNames": [
         "HESS, JOHN B"
       ],
-      "associatedEntityIds": [],
-      "rolesByEntity": {},
+      "associatedEntityIds": [
+        "hess"
+      ],
+      "rolesByEntity": {
+        "hess": {
+          "role": "CEO",
+          "startYear": null,
+          "endYear": null
+        }
+      },
       "primaryState": "NY",
       "primaryEmployer": "HESS CORPORATION",
       "primaryOccupation": "CEO",
@@ -947068,7 +947243,9 @@
       "fecSearchNames": [
         "CAMPION, THOMAS"
       ],
-      "associatedEntityIds": [],
+      "associatedEntityIds": [
+        "zumiez"
+      ],
       "rolesByEntity": {},
       "primaryState": "WA",
       "primaryEmployer": "ZUMIEZ",
@@ -1362716,8 +1362893,10 @@
       "id": "henry-r-kravis",
       "canonicalName": "KRAVIS, HENRY R",
       "displayName": "Henry R Kravis",
+      "commonName": "Henry Kravis",
       "aliases": [
-        "Henry R Kravis"
+        "Henry R Kravis",
+        "Henry Kravis"
       ],
       "fecContributorId": null,
       "fecSearchNames": [
@@ -1541279,6 +1541458,2233 @@
           }
         ],
         "lastUpdated": "2026-04-20"
+      }
+    },
+    {
+      "id": "larry-page",
+      "canonicalName": "PAGE, LAWRENCE",
+      "displayName": "Larry Page",
+      "aliases": [
+        "Larry Page",
+        "Lawrence Page"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "PAGE, LAWRENCE",
+        "PAGE, LARRY",
+        "PAGE, LAWRENCE E"
+      ],
+      "associatedEntityIds": [
+        "google-alphabet"
+      ],
+      "rolesByEntity": {
+        "google-alphabet": {
+          "role": "Co-Founder & Controlling Class B Shareholder",
+          "startYear": 1998,
+          "endYear": null,
+          "benefitBasis": "founder_stake",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Alphabet 2025 proxy reports Page holds 45.5% of Class B shares and 27.1% total voting power; ordinary Google/Alphabet revenue can affect the value of his founder stake."
+        }
+      },
+      "primaryEmployer": "PAGE AUTO GROUP",
+      "primaryOccupation": "PRESIDENT",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Manual add for entity linkage: Alphabet 2025 proxy reports Larry Page beneficially owns 389,051,160 Class B shares, 45.5% of Class B and 27.1% total voting power.",
+      "primaryState": "VA",
+      "donationSummary": {
+        "totalR": 7137,
+        "totalD": 100,
+        "totalO": 84008,
+        "recentCycleR": 0,
+        "recentCycleD": 0,
+        "recentCycleO": 5220,
+        "recentCycle": "2025-26",
+        "activeCycles": [
+          2016,
+          2018,
+          2020,
+          2022,
+          2024,
+          2026
+        ],
+        "raw": [
+          {
+            "committeeName": "AUTOMOTIVE FREE INTERNATIONAL TRADE PAC",
+            "committeeId": "C00250399",
+            "committeeParty": null,
+            "committeeType": "W",
+            "amount": 5000,
+            "cycle": 2026,
+            "contributionDate": "2025-03-17"
+          },
+          {
+            "committeeName": "TRUMP NATIONAL COMMITTEE JFC, INC.",
+            "committeeId": "C00873893",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 220,
+            "cycle": 2026,
+            "contributionDate": "2025-08-26"
+          },
+          {
+            "committeeName": "AUTOMOTIVE FREE INTERNATIONAL TRADE PAC",
+            "committeeId": "C00250399",
+            "committeeParty": null,
+            "committeeType": "W",
+            "amount": 10000,
+            "cycle": 2024,
+            "contributionDate": "2024-04-04"
+          },
+          {
+            "committeeName": "JON MYERS FOR VIRGINIA",
+            "committeeId": "C00848176",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 3300,
+            "cycle": 2024,
+            "contributionDate": "2024-02-15"
+          },
+          {
+            "committeeName": "TRUMP NATIONAL COMMITTEE JFC, INC.",
+            "committeeId": "C00873893",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 788,
+            "cycle": 2024,
+            "contributionDate": "2024-10-27"
+          },
+          {
+            "committeeName": "NEVER SURRENDER, INC.",
+            "committeeId": "C00828541",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 250,
+            "cycle": 2024,
+            "contributionDate": "2024-09-20"
+          },
+          {
+            "committeeName": "WINRED",
+            "committeeId": "C00694323",
+            "committeeParty": "REP",
+            "committeeType": "V",
+            "amount": 10,
+            "cycle": 2024,
+            "contributionDate": "2024-07-13"
+          },
+          {
+            "committeeName": "AUTOMOTIVE FREE INTERNATIONAL TRADE PAC",
+            "committeeId": "C00250399",
+            "committeeParty": null,
+            "committeeType": "W",
+            "amount": 10000,
+            "cycle": 2022,
+            "contributionDate": "2022-05-12"
+          },
+          {
+            "committeeName": "YESLI VEGA FOR VIRGINIA",
+            "committeeId": "C00799684",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-11-01"
+          },
+          {
+            "committeeName": "WITTMAN VICTORY COMMITTEE",
+            "committeeId": "C00678854",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-06-14"
+          },
+          {
+            "committeeName": "WINRED",
+            "committeeId": "C00694323",
+            "committeeParty": "REP",
+            "committeeType": "V",
+            "amount": 65,
+            "cycle": 2022,
+            "contributionDate": "2022-11-21"
+          },
+          {
+            "committeeName": "AUTOMOTIVE FREE INTERNATIONAL TRADE PAC",
+            "committeeId": "C00250399",
+            "committeeParty": null,
+            "committeeType": "W",
+            "amount": 10000,
+            "cycle": 2020,
+            "contributionDate": "2020-03-06"
+          },
+          {
+            "committeeName": "GOOGLE LLC NETPAC",
+            "committeeId": "C00428623",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 5000,
+            "cycle": 2020,
+            "contributionDate": "2019-10-21"
+          },
+          {
+            "committeeName": "REPUBLICAN NATIONAL COMMITTEE",
+            "committeeId": "C00003418",
+            "committeeParty": "REP",
+            "committeeType": "Y",
+            "amount": 267,
+            "cycle": 2020,
+            "contributionDate": "2020-12-03"
+          },
+          {
+            "committeeName": "WINRED",
+            "committeeId": "C00694323",
+            "committeeParty": "REP",
+            "committeeType": "V",
+            "amount": 145,
+            "cycle": 2020,
+            "contributionDate": "2020-11-22"
+          },
+          {
+            "committeeName": "GOOGLE LLC NETPAC",
+            "committeeId": "C00428623",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 10000,
+            "cycle": 2018,
+            "contributionDate": "2018-10-15"
+          },
+          {
+            "committeeName": "AUTOMOTIVE FREE INTERNATIONAL TRADE PAC",
+            "committeeId": "C00250399",
+            "committeeParty": null,
+            "committeeType": "W",
+            "amount": 10000,
+            "cycle": 2018,
+            "contributionDate": "2018-03-07"
+          },
+          {
+            "committeeName": "GIFFORDS PAC",
+            "committeeId": "C00540443",
+            "committeeParty": null,
+            "committeeType": "W",
+            "amount": 100,
+            "cycle": 2018,
+            "contributionDate": "2017-08-20"
+          },
+          {
+            "committeeName": "ACTBLUE",
+            "committeeId": "C00401224",
+            "committeeParty": "DEM",
+            "committeeType": "V",
+            "amount": 100,
+            "cycle": 2018,
+            "contributionDate": "2017-08-17"
+          },
+          {
+            "committeeName": "AUTOMOTIVE FREE INTERNATIONAL TRADE PAC",
+            "committeeId": "C00250399",
+            "committeeParty": null,
+            "committeeType": "W",
+            "amount": 10000,
+            "cycle": 2016,
+            "contributionDate": "2016-03-31"
+          },
+          {
+            "committeeName": "GOOGLE LLC NETPAC",
+            "committeeId": "C00428623",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 10000,
+            "cycle": 2016,
+            "contributionDate": "2016-03-18"
+          },
+          {
+            "committeeName": "MAKE AMERICA GREAT AGAIN PAC",
+            "committeeId": "C00580100",
+            "committeeParty": "REP",
+            "committeeType": "Q",
+            "amount": 200,
+            "cycle": 2016,
+            "contributionDate": "2016-08-03"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
+      }
+    },
+    {
+      "id": "sergey-brin",
+      "canonicalName": "BRIN, SERGEY",
+      "displayName": "Sergey Brin",
+      "aliases": [
+        "Sergey Brin"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "BRIN, SERGEY",
+        "BRIN, SERGEY M"
+      ],
+      "associatedEntityIds": [
+        "google-alphabet"
+      ],
+      "rolesByEntity": {
+        "google-alphabet": {
+          "role": "Co-Founder & Controlling Class B Shareholder",
+          "startYear": 1998,
+          "endYear": null,
+          "benefitBasis": "founder_stake",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Alphabet 2025 proxy reports Brin holds 42.4% of Class B shares and 25.2% total voting power; ordinary Google/Alphabet revenue can affect the value of his founder stake."
+        }
+      },
+      "primaryEmployer": "ALPHABET, INC",
+      "primaryOccupation": "PRESIDENT",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Manual add for entity linkage: Alphabet 2025 proxy reports Sergey Brin beneficially owns 362,766,628 Class B shares, 42.4% of Class B and 25.2% total voting power.",
+      "primaryState": "CA",
+      "donationSummary": {
+        "totalR": 0,
+        "totalD": 0,
+        "totalO": 1163205,
+        "recentCycleR": 0,
+        "recentCycleD": 0,
+        "recentCycleO": 363205,
+        "recentCycle": "2017-18",
+        "activeCycles": [
+          2016,
+          2018
+        ],
+        "raw": [
+          {
+            "committeeName": "MY RIDE TO VOTE",
+            "committeeId": "C00626721",
+            "committeeParty": null,
+            "committeeType": "O",
+            "amount": 363205,
+            "cycle": 2018,
+            "contributionDate": "2017-03-22"
+          },
+          {
+            "committeeName": "MY RIDE TO VOTE",
+            "committeeId": "C00626721",
+            "committeeParty": null,
+            "committeeType": "O",
+            "amount": 800000,
+            "cycle": 2016,
+            "contributionDate": "2016-11-07"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
+      }
+    },
+    {
+      "id": "lachlan-murdoch",
+      "canonicalName": "MURDOCH, LACHLAN",
+      "displayName": "Lachlan Murdoch",
+      "aliases": [
+        "Lachlan Murdoch",
+        "Lachlan K Murdoch"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "MURDOCH, LACHLAN",
+        "MURDOCH, LACHLAN K"
+      ],
+      "associatedEntityIds": [
+        "fox-corporation",
+        "news-corp"
+      ],
+      "rolesByEntity": {
+        "fox-corporation": {
+          "role": "Executive Chair, CEO & Controlling Family Trust Manager",
+          "startYear": 2019,
+          "endYear": null,
+          "benefitBasis": "control_owner",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Fox 2026 investor release identifies Lachlan as Executive Chair and CEO; 2025 trust-resolution release says voting control of FOX and News Corp shares owned by LGC Holdco rests solely with Lachlan."
+        },
+        "news-corp": {
+          "role": "Chair & Controlling Family Trust Manager",
+          "startYear": 2023,
+          "endYear": null,
+          "benefitBasis": "control_owner",
+          "isCurrent": true,
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "News Corp board page identifies Lachlan as Chair; 2025 trust-resolution release says voting control of News Corp and FOX shares owned by LGC Holdco rests solely with Lachlan."
+        }
+      },
+      "primaryEmployer": "FOX CORPORATION",
+      "primaryOccupation": "CHAIRMAN AND CEO",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Manual add for entity linkage: Fox identifies Lachlan Murdoch as Executive Chair and CEO; News Corp identifies him as Chair. September 2025 Fox/News Corp releases state voting control over trust-held shares rests solely with Lachlan through LGC Holdco.",
+      "primaryState": "CA",
+      "donationSummary": {
+        "totalR": 1000000,
+        "totalD": 3000,
+        "totalO": 65729,
+        "recentCycleR": 0,
+        "recentCycleD": 0,
+        "recentCycleO": 5958,
+        "recentCycle": "2025-26",
+        "activeCycles": [
+          2016,
+          2018,
+          2020,
+          2022,
+          2024,
+          2026
+        ],
+        "raw": [
+          {
+            "committeeName": "FOX CORPORATION POLITICAL ACTION COMMITTEE (FOX PAC)",
+            "committeeId": "C00693002",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 5958,
+            "cycle": 2026,
+            "contributionDate": "2026-02-28"
+          },
+          {
+            "committeeName": "FOX CORPORATION POLITICAL ACTION COMMITTEE (FOX PAC)",
+            "committeeId": "C00693002",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 9600,
+            "cycle": 2024,
+            "contributionDate": "2024-12-31"
+          },
+          {
+            "committeeName": "FOX CORPORATION POLITICAL ACTION COMMITTEE (FOX PAC)",
+            "committeeId": "C00693002",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 9408,
+            "cycle": 2022,
+            "contributionDate": "2022-12-23"
+          },
+          {
+            "committeeName": "SLF PAC",
+            "committeeId": "C00571703",
+            "committeeParty": "REP",
+            "committeeType": "O",
+            "amount": 1000000,
+            "cycle": 2020,
+            "contributionDate": "2020-11-23"
+          },
+          {
+            "committeeName": "MCCONNELL FOR THE MAJORITY",
+            "committeeId": "C00548651",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 20600,
+            "cycle": 2020,
+            "contributionDate": "2020-03-23"
+          },
+          {
+            "committeeName": "FOX CORPORATION POLITICAL ACTION COMMITTEE (FOX PAC)",
+            "committeeId": "C00693002",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 9603,
+            "cycle": 2020,
+            "contributionDate": "2020-12-24"
+          },
+          {
+            "committeeName": "WIN THE ERA PAC",
+            "committeeId": "C00697441",
+            "committeeParty": "DEM",
+            "committeeType": "N",
+            "amount": 3000,
+            "cycle": 2020,
+            "contributionDate": "2020-02-25"
+          },
+          {
+            "committeeName": "FOX CORPORATION POLITICAL ACTION COMMITTEE II (FOX PAC II)",
+            "committeeId": "C00330019",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 9600,
+            "cycle": 2018,
+            "contributionDate": "2018-12-28"
+          },
+          {
+            "committeeName": "FOX CORPORATION POLITICAL ACTION COMMITTEE II (FOX PAC II)",
+            "committeeId": "C00330019",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 960,
+            "cycle": 2016,
+            "contributionDate": "2016-12-23"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
+      }
+    },
+    {
+      "id": "steve-ballmer",
+      "canonicalName": "BALLMER, STEVEN",
+      "displayName": "Steve Ballmer",
+      "aliases": [
+        "Steve Ballmer",
+        "Steven Ballmer",
+        "Steven A Ballmer"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "BALLMER, STEVEN",
+        "BALLMER, STEVE",
+        "BALLMER, STEVEN A"
+      ],
+      "associatedEntityIds": [
+        "microsoft"
+      ],
+      "rolesByEntity": {
+        "microsoft": {
+          "role": "Former CEO & Major Individual Shareholder",
+          "startYear": 1980,
+          "endYear": null,
+          "benefitBasis": "major_shareholder",
+          "isCurrent": true,
+          "ownershipPct": 4,
+          "confidence": "high",
+          "notes": "Forbes reports Ballmer held 4% of Microsoft stock at retirement and has held onto most of it; ordinary Microsoft revenue can affect the value of this material stake."
+        }
+      },
+      "primaryEmployer": "BALLMER GROUP",
+      "primaryOccupation": "CO-FOUNDER",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Manual add for Microsoft audit: Forbes reports Ballmer held 4% of Microsoft when he retired and has said he is the companys largest individual shareholder.",
+      "primaryState": "WA",
+      "donationSummary": {
+        "totalR": 0,
+        "totalD": 92050,
+        "totalO": 2000,
+        "recentCycleR": 0,
+        "recentCycleD": 3100,
+        "recentCycleO": 0,
+        "recentCycle": "2025-26",
+        "activeCycles": [
+          2016,
+          2018,
+          2020,
+          2022,
+          2024,
+          2026
+        ],
+        "raw": [
+          {
+            "committeeName": "PEOPLE FOR PATTY MURRAY",
+            "committeeId": "C00257642",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 3100,
+            "cycle": 2026,
+            "contributionDate": "2025-11-18"
+          },
+          {
+            "committeeName": "FRIENDS OF MARIA",
+            "committeeId": "C00349506",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 1150,
+            "cycle": 2024,
+            "contributionDate": "2024-01-19"
+          },
+          {
+            "committeeName": "DCCC",
+            "committeeId": "C00000935",
+            "committeeParty": "DEM",
+            "committeeType": "Y",
+            "amount": 36500,
+            "cycle": 2022,
+            "contributionDate": "2021-10-18"
+          },
+          {
+            "committeeName": "BEN SAMUELS FOR CONGRESS",
+            "committeeId": "C00784074",
+            "committeeParty": "DEM",
+            "committeeType": "H",
+            "amount": 8700,
+            "cycle": 2022,
+            "contributionDate": "2022-06-15"
+          },
+          {
+            "committeeName": "MARK KELLY FOR SENATE",
+            "committeeId": "C00696526",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 5800,
+            "cycle": 2022,
+            "contributionDate": "2021-03-31"
+          },
+          {
+            "committeeName": "PEOPLE FOR PATTY MURRAY",
+            "committeeId": "C00257642",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2021-06-18"
+          },
+          {
+            "committeeName": "MARK KELLY FOR SENATE",
+            "committeeId": "C00696526",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 5400,
+            "cycle": 2020,
+            "contributionDate": "2019-02-24"
+          },
+          {
+            "committeeName": "FRIENDS OF MARIA",
+            "committeeId": "C00349506",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 5400,
+            "cycle": 2018,
+            "contributionDate": "2017-12-22"
+          },
+          {
+            "committeeName": "DCCC",
+            "committeeId": "C00000935",
+            "committeeParty": "DEM",
+            "committeeType": "Y",
+            "amount": 5000,
+            "cycle": 2018,
+            "contributionDate": "2017-08-31"
+          },
+          {
+            "committeeName": "ACTBLUE",
+            "committeeId": "C00401224",
+            "committeeParty": "DEM",
+            "committeeType": "V",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2018-10-16"
+          },
+          {
+            "committeeName": "DELBENE FOR CONGRESS",
+            "committeeId": "C00459099",
+            "committeeParty": "DEM",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2018-10-16"
+          },
+          {
+            "committeeName": "DCCC",
+            "committeeId": "C00000935",
+            "committeeParty": "DEM",
+            "committeeType": "Y",
+            "amount": 10000,
+            "cycle": 2016,
+            "contributionDate": "2016-06-29"
+          },
+          {
+            "committeeName": "WYDEN FOR SENATE",
+            "committeeId": "C00308676",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2016-02-02"
+          },
+          {
+            "committeeName": "MURRAY VICTORY FUND",
+            "committeeId": "C00565127",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 2000,
+            "cycle": 2016,
+            "contributionDate": "2016-10-17"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
+      }
+    },
+    {
+      "id": "todd-ricketts",
+      "canonicalName": "RICKETTS, TODD",
+      "displayName": "Todd Ricketts",
+      "aliases": [
+        "Todd Ricketts"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "RICKETTS, TODD",
+        "RICKETTS, TODD M"
+      ],
+      "associatedEntityIds": [
+        "td-ameritrade"
+      ],
+      "rolesByEntity": {
+        "td-ameritrade": {
+          "role": "Ricketts Founder Family Member",
+          "startYear": 1975,
+          "endYear": 2020,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Forbes reported the Ricketts family owned just under 12% of TD Ameritrade and Todd sat on the board; mark historical because Schwab acquired TD Ameritrade in 2020."
+        }
+      },
+      "primaryEmployer": "SELF",
+      "primaryOccupation": "INVESTMENT MANAGER",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Manual add for Ricketts family audit; linked historically to TD Ameritrade family wealth, not treated as a current operating role after Schwab acquisition.",
+      "primaryState": "IL",
+      "donationSummary": {
+        "totalR": 910641,
+        "totalD": 0,
+        "totalO": 139904,
+        "recentCycleR": 7500,
+        "recentCycleD": 0,
+        "recentCycleO": 0,
+        "recentCycle": "2025-26",
+        "activeCycles": [
+          2016,
+          2018,
+          2020,
+          2022,
+          2024,
+          2026
+        ],
+        "raw": [
+          {
+            "committeeName": "ILLINOIS REPUBLICAN PARTY - FEDERAL",
+            "committeeId": "C00005926",
+            "committeeParty": "REP",
+            "committeeType": "Y",
+            "amount": 7500,
+            "cycle": 2026,
+            "contributionDate": "2025-11-17"
+          },
+          {
+            "committeeName": "TRUMP 47 COMMITTEE, INC.",
+            "committeeId": "C00867937",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 100000,
+            "cycle": 2024,
+            "contributionDate": "2024-08-27"
+          },
+          {
+            "committeeName": "WINRED",
+            "committeeId": "C00694323",
+            "committeeParty": "REP",
+            "committeeType": "V",
+            "amount": 15051,
+            "cycle": 2024,
+            "contributionDate": "2024-05-30"
+          },
+          {
+            "committeeName": "BRIAN JACK FOR CONGRESS",
+            "committeeId": "C00872473",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 6870,
+            "cycle": 2024,
+            "contributionDate": "2024-04-22"
+          },
+          {
+            "committeeName": "VIVEK 2024",
+            "committeeId": "C00833913",
+            "committeeParty": "REP",
+            "committeeType": "P",
+            "amount": 6870,
+            "cycle": 2024,
+            "contributionDate": "2023-08-17"
+          },
+          {
+            "committeeName": "ILLINOIS REPUBLICAN PARTY - FEDERAL",
+            "committeeId": "C00005926",
+            "committeeParty": "REP",
+            "committeeType": "Y",
+            "amount": 6000,
+            "cycle": 2024,
+            "contributionDate": "2023-12-01"
+          },
+          {
+            "committeeName": "TRUMP NATIONAL COMMITTEE JFC, INC.",
+            "committeeId": "C00873893",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 2104,
+            "cycle": 2024,
+            "contributionDate": "2024-11-29"
+          },
+          {
+            "committeeName": "WINRED",
+            "committeeId": "C00694323",
+            "committeeParty": "REP",
+            "committeeType": "V",
+            "amount": 310400,
+            "cycle": 2022,
+            "contributionDate": "2022-11-07"
+          },
+          {
+            "committeeName": "OHIO LEADS",
+            "committeeId": "C00788851",
+            "committeeParty": null,
+            "committeeType": "O",
+            "amount": 100000,
+            "cycle": 2022,
+            "contributionDate": "2021-12-30"
+          },
+          {
+            "committeeName": "REPUBLICAN NATIONAL COMMITTEE",
+            "committeeId": "C00003418",
+            "committeeParty": "REP",
+            "committeeType": "Y",
+            "amount": 36500,
+            "cycle": 2022,
+            "contributionDate": "2022-03-08"
+          },
+          {
+            "committeeName": "C00804799",
+            "committeeId": "C00804799",
+            "committeeParty": null,
+            "committeeType": null,
+            "amount": 17400,
+            "cycle": 2022,
+            "contributionDate": "2022-04-01"
+          },
+          {
+            "committeeName": "SMILEY FOR WASHINGTON INC.",
+            "committeeId": "C00776765",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 11600,
+            "cycle": 2022,
+            "contributionDate": "2022-08-26"
+          },
+          {
+            "committeeName": "RODNEY FOR CONGRESS",
+            "committeeId": "C00521948",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 7100,
+            "cycle": 2022,
+            "contributionDate": "2022-09-08"
+          },
+          {
+            "committeeName": "ESTHER FOR CONGRESS",
+            "committeeId": "C00716498",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5800,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "COMMITTEE TO ELECT JENNIFER-RUTH GREEN",
+            "committeeId": "C00782797",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5800,
+            "cycle": 2022,
+            "contributionDate": "2022-06-30"
+          },
+          {
+            "committeeName": "BO 34 PAC",
+            "committeeId": "C00787853",
+            "committeeParty": "REP",
+            "committeeType": "Q",
+            "amount": 5800,
+            "cycle": 2022,
+            "contributionDate": "2022-06-30"
+          },
+          {
+            "committeeName": "LAHOOD FOR CONGRESS",
+            "committeeId": "C00575050",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5800,
+            "cycle": 2022,
+            "contributionDate": "2022-06-27"
+          },
+          {
+            "committeeName": "MIKE BOST FOR CONGRESS COMMITTEE",
+            "committeeId": "C00546499",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-10-02"
+          },
+          {
+            "committeeName": "CHIP ROY FOR CONGRESS",
+            "committeeId": "C00662767",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-30"
+          },
+          {
+            "committeeName": "STEIL FOR WISCONSIN, INC.",
+            "committeeId": "C00677286",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-30"
+          },
+          {
+            "committeeName": "TED BUDD FOR SENATE",
+            "committeeId": "C00614776",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-30"
+          },
+          {
+            "committeeName": "THE PAT HARRIGAN COMMITTEE",
+            "committeeId": "C00802298",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-30"
+          },
+          {
+            "committeeName": "KIGGANS FOR CONGRESS",
+            "committeeId": "C00776120",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-30"
+          },
+          {
+            "committeeName": "HUNT FOR SENATE",
+            "committeeId": "C00701003",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-30"
+          },
+          {
+            "committeeName": "LAXALT FOR SENATE",
+            "committeeId": "C00787135",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-30"
+          },
+          {
+            "committeeName": "NANCY MACE FOR CONGRESS",
+            "committeeId": "C00710103",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MIKE GARCIA FOR CONGRESS",
+            "committeeId": "C00701102",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "DON BACON FOR CONGRESS",
+            "committeeId": "C00575167",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "TEXANS FOR MORGAN LUTTRELL",
+            "committeeId": "C00781112",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "NICOLE FOR NEW YORK",
+            "committeeId": "C00694778",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BICE FOR CONGRESS",
+            "committeeId": "C00703843",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MICHAEL WALTZ FOR CONGRESS",
+            "committeeId": "C00666396",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "LISA MURKOWSKI FOR US SENATE",
+            "committeeId": "C00384529",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "GREG PENCE FOR CONGRESS",
+            "committeeId": "C00658401",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "SCALISE FOR CONGRESS",
+            "committeeId": "C00394957",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "JOE O'DEA FOR SENATE",
+            "committeeId": "C00791186",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "CISCOMANI FOR CONGRESS",
+            "committeeId": "C00786194",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BOGNET FOR CONGRESS",
+            "committeeId": "C00735688",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MILLER-MEEKS FOR CONGRESS",
+            "committeeId": "C00558825",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "IOWANS FOR ZACH NUNN",
+            "committeeId": "C00784389",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "ADRIAN SMITH FOR CONGRESS",
+            "committeeId": "C00412890",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MCHENRY FOR CONGRESS",
+            "committeeId": "C00393629",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "FRIENDS OF JEREMY SHAFFER",
+            "committeeId": "C00803726",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MULLIN FOR AMERICA",
+            "committeeId": "C00498345",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "CMR WA PAC",
+            "committeeId": "C00390476",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "KATHY SALVI FOR US SENATE",
+            "committeeId": "C00807222",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MICHELLE STEEL FOR CONGRESS",
+            "committeeId": "C00704981",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MARCO RUBIO FOR SENATE",
+            "committeeId": "C00620518",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "LEORA LEVY FOR U.S. SENATE, INC.",
+            "committeeId": "C00804377",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "GRASSLEY COMMITTEE, INC.",
+            "committeeId": "C00230482",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "JOHN JAMES FOR CONGRESS, INC.",
+            "committeeId": "C00803502",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "ANN WAGNER FOR CONGRESS",
+            "committeeId": "C00495846",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "JOHN KENNEDY FOR US",
+            "committeeId": "C00608398",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "HUDSON FOR CONGRESS",
+            "committeeId": "C00504522",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "WAGING PEACE",
+            "committeeId": "C00610212",
+            "committeeParty": "REP",
+            "committeeType": "Q",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "ANDY BARR FOR SENATE, INC.",
+            "committeeId": "C00467571",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MONICA FOR CONGRESS",
+            "committeeId": "C00765719",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "DAN CRENSHAW FOR CONGRESS",
+            "committeeId": "C00660795",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "JOHN GIBBS FOR CONGRESS, INC.",
+            "committeeId": "C00793166",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "FRIENDS OF JOHN THUNE",
+            "committeeId": "C00409581",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "EMMER FOR CONGRESS",
+            "committeeId": "C00545749",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MADISON FOR CONGRESS",
+            "committeeId": "C00795542",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "FRIENDS OF ALLAN FUNG",
+            "committeeId": "C00805002",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BOLDUC 2022, INC.",
+            "committeeId": "C00711010",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "FRY FOR CONGRESS",
+            "committeeId": "C00786657",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "JOHN DUARTE FOR CONGRESS",
+            "committeeId": "C00808279",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "VAN ORDEN FOR CONGRESS",
+            "committeeId": "C00742007",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "HUIZENGA FOR CONGRESS",
+            "committeeId": "C00459297",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BRIAN FITZPATRICK FOR ALL OF US",
+            "committeeId": "C00607416",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BETH VAN DUYNE FOR CONGRESS",
+            "committeeId": "C00714865",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "TONY GONZALES FOR CONGRESS",
+            "committeeId": "C00706614",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "ADF PAC",
+            "committeeId": "C00607838",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "MAX MILLER FOR CONGRESS",
+            "committeeId": "C00770818",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "ASHLEY FOR IOWA",
+            "committeeId": "C00706267",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "KEVIN MCCARTHY FOR CONGRESS",
+            "committeeId": "C00420935",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "GARBARINO FOR CONGRESS",
+            "committeeId": "C00729954",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "JD VANCE FOR SENATE INC.",
+            "committeeId": "C00783142",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BRANDON FOR CONGRESS NY22",
+            "committeeId": "C00806307",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "REGAN4CONGRESS",
+            "committeeId": "C00802355",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "FRIENDS OF TODD YOUNG, INC.",
+            "committeeId": "C00459255",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "YOUNG KIM FOR CONGRESS",
+            "committeeId": "C00665638",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BOOZMAN FOR ARKANSAS",
+            "committeeId": "C00476317",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BLAKE MASTERS FOR SENATE",
+            "committeeId": "C00784165",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "SCHMITT FOR SENATE",
+            "committeeId": "C00775015",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "HAGEMAN FOR WYOMING",
+            "committeeId": "C00788943",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "TIM SCOTT FOR AMERICA",
+            "committeeId": "C00540302",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "KEAN FOR CONGRESS INC",
+            "committeeId": "C00703058",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "FRIENDS OF MIKE LEE INC",
+            "committeeId": "C00473827",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "BURGESS 4 UTAH",
+            "committeeId": "C00725853",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "CATALINA FOR CONGRESS",
+            "committeeId": "C00770347",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "AMANDA ADKINS FOR CONGRESS",
+            "committeeId": "C00717876",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "CASSY FOR CONGRESS",
+            "committeeId": "C00797282",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "SCHELLER FOR CONGRESS, INC.",
+            "committeeId": "C00722892",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "SALAZAR FOR CONGRESS",
+            "committeeId": "C00714261",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "DOCTOR OZ FOR SENATE",
+            "committeeId": "C00795930",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2900,
+            "cycle": 2022,
+            "contributionDate": "2022-09-28"
+          },
+          {
+            "committeeName": "WINRED",
+            "committeeId": "C00694323",
+            "committeeParty": "REP",
+            "committeeType": "V",
+            "amount": 37400,
+            "cycle": 2020,
+            "contributionDate": "2020-12-08"
+          },
+          {
+            "committeeName": "BURGESS 4 UTAH",
+            "committeeId": "C00725853",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 16800,
+            "cycle": 2020,
+            "contributionDate": "2020-08-29"
+          },
+          {
+            "committeeName": "SENATE GEORGIA BATTLEGROUND FUND",
+            "committeeId": "C00736967",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 15000,
+            "cycle": 2020,
+            "contributionDate": "2020-12-08"
+          },
+          {
+            "committeeName": "WAGING PEACE",
+            "committeeId": "C00610212",
+            "committeeParty": "REP",
+            "committeeType": "Q",
+            "amount": 11200,
+            "cycle": 2020,
+            "contributionDate": "2019-09-16"
+          },
+          {
+            "committeeName": "PETER MEIJER FOR CONGRESS",
+            "committeeId": "C00710962",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5600,
+            "cycle": 2020,
+            "contributionDate": "2020-09-01"
+          },
+          {
+            "committeeName": "JIM 2020 COMMITTEE",
+            "committeeId": "C00696872",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5600,
+            "cycle": 2020,
+            "contributionDate": "2020-08-03"
+          },
+          {
+            "committeeName": "CMR WA PAC",
+            "committeeId": "C00390476",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 5400,
+            "cycle": 2018,
+            "contributionDate": "2017-12-27"
+          },
+          {
+            "committeeName": "WAGING PEACE",
+            "committeeId": "C00610212",
+            "committeeParty": "REP",
+            "committeeType": "Q",
+            "amount": 5400,
+            "cycle": 2018,
+            "contributionDate": "2017-06-29"
+          },
+          {
+            "committeeName": "JOHN JAMES FOR SENATE, INC.",
+            "committeeId": "C00651208",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2018-10-04"
+          },
+          {
+            "committeeName": "UP TO US",
+            "committeeId": "C00200584",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2018-09-28"
+          },
+          {
+            "committeeName": "ROSKAM FOR CONGRESS COMMITTEE",
+            "committeeId": "C00410969",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2018-09-23"
+          },
+          {
+            "committeeName": "DUFFY FOR WISCONSIN",
+            "committeeId": "C00464339",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2017-06-29"
+          },
+          {
+            "committeeName": "HANDEL FOR CONGRESS, INC.",
+            "committeeId": "C00633362",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2017-05-22"
+          },
+          {
+            "committeeName": "GREG FOR MONTANA",
+            "committeeId": "C00631945",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2018,
+            "contributionDate": "2017-05-22"
+          },
+          {
+            "committeeName": "ILLINOIS REPUBLICAN PARTY - FEDERAL",
+            "committeeId": "C00005926",
+            "committeeParty": "REP",
+            "committeeType": "Y",
+            "amount": 10050,
+            "cycle": 2016,
+            "contributionDate": "2016-05-16"
+          },
+          {
+            "committeeName": "REPUBLICAN PARTY OF WISCONSIN",
+            "committeeId": "C00074450",
+            "committeeParty": "REP",
+            "committeeType": "Y",
+            "amount": 10000,
+            "cycle": 2016,
+            "contributionDate": "2016-10-25"
+          },
+          {
+            "committeeName": "FRIENDS OF KELLY AYOTTE INC",
+            "committeeId": "C00464297",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2016-03-31"
+          },
+          {
+            "committeeName": "KIRK VICTORY 2016",
+            "committeeId": "C00578922",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2016-03-31"
+          },
+          {
+            "committeeName": "WAGING PEACE",
+            "committeeId": "C00610212",
+            "committeeParty": "REP",
+            "committeeType": "Q",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2016-03-07"
+          },
+          {
+            "committeeName": "JOAN MCCARTHY LASONDE FOR CONGRESS",
+            "committeeId": "C00591149",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2016-03-07"
+          },
+          {
+            "committeeName": "RON DESANTIS FOR FLORIDA",
+            "committeeId": "C00511568",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2015-12-31"
+          },
+          {
+            "committeeName": "FRIENDS OF JOE HECK PAC",
+            "committeeId": "C00580688",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2016-03-31"
+          },
+          {
+            "committeeName": "ROSKAM FOR CONGRESS COMMITTEE",
+            "committeeId": "C00410969",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2016-03-31"
+          },
+          {
+            "committeeName": "SCOTT WALKER INC",
+            "committeeId": "C00580480",
+            "committeeParty": "REP",
+            "committeeType": "P",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2015-12-30"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
+      }
+    },
+    {
+      "id": "pete-ricketts",
+      "canonicalName": "RICKETTS, PETE",
+      "displayName": "Pete Ricketts",
+      "aliases": [
+        "Pete Ricketts",
+        "John Peter Ricketts"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "RICKETTS, PETE",
+        "RICKETTS, JOHN PETER",
+        "RICKETTS, J PETER"
+      ],
+      "associatedEntityIds": [
+        "td-ameritrade"
+      ],
+      "rolesByEntity": {
+        "td-ameritrade": {
+          "role": "Ricketts Founder Family Member",
+          "startYear": 1975,
+          "endYear": 2020,
+          "benefitBasis": "family_control",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "medium",
+          "notes": "Forbes reported the Ricketts family owned just under 12% of TD Ameritrade; mark historical because Schwab acquired TD Ameritrade in 2020 and the platform shut down in 2024."
+        }
+      },
+      "primaryEmployer": "NEBRASKA",
+      "primaryOccupation": "GOVERNOR",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Manual add for Ricketts family audit; linked historically to TD Ameritrade family wealth, not treated as a current operating role after Schwab acquisition.",
+      "primaryState": "NE",
+      "donationSummary": {
+        "totalR": 108206,
+        "totalD": 0,
+        "totalO": 305396,
+        "recentCycleR": 14000,
+        "recentCycleD": 0,
+        "recentCycleO": 0,
+        "recentCycle": "2025-26",
+        "activeCycles": [
+          2016,
+          2018,
+          2020,
+          2022,
+          2024,
+          2026
+        ],
+        "raw": [
+          {
+            "committeeName": "DON TRACY FOR ILLINOIS, NFP",
+            "committeeId": "C00917120",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 7000,
+            "cycle": 2026,
+            "contributionDate": "2025-11-17"
+          },
+          {
+            "committeeName": "KELLY FOR CONGRESS",
+            "committeeId": "C00573980",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 7000,
+            "cycle": 2026,
+            "contributionDate": "2025-06-18"
+          },
+          {
+            "committeeName": "ADVANCE THE SENATE",
+            "committeeId": "C00887299",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 33000,
+            "cycle": 2024,
+            "contributionDate": "2024-09-25"
+          },
+          {
+            "committeeName": "PETE RICKETTS VICTORY FUND",
+            "committeeId": "C00832949",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 26106,
+            "cycle": 2024,
+            "contributionDate": "2023-04-28"
+          },
+          {
+            "committeeName": "GRANITE STATE LEADERSHIP FUND",
+            "committeeId": "C00818161",
+            "committeeParty": null,
+            "committeeType": "O",
+            "amount": 10000,
+            "cycle": 2024,
+            "contributionDate": "2024-08-09"
+          },
+          {
+            "committeeName": "VIKRAM FOR NH",
+            "committeeId": "C00813295",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 9900,
+            "cycle": 2024,
+            "contributionDate": "2024-11-05"
+          },
+          {
+            "committeeName": "DUSTY JOHNSON VICTORY COMMITTEE",
+            "committeeId": "C00834994",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 6600,
+            "cycle": 2024,
+            "contributionDate": "2024-07-17"
+          },
+          {
+            "committeeName": "STEIL FOR WISCONSIN, INC.",
+            "committeeId": "C00677286",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 6600,
+            "cycle": 2024,
+            "contributionDate": "2023-06-30"
+          },
+          {
+            "committeeName": "TRUMP 47 COMMITTEE, INC.",
+            "committeeId": "C00867937",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 3300,
+            "cycle": 2024,
+            "contributionDate": "2024-08-26"
+          },
+          {
+            "committeeName": "SHOW ME VALUES PAC",
+            "committeeId": "C00816991",
+            "committeeParty": null,
+            "committeeType": "O",
+            "amount": 250000,
+            "cycle": 2022,
+            "contributionDate": "2022-06-22"
+          },
+          {
+            "committeeName": "THE PAT MCCRORY COMMITTEE",
+            "committeeId": "C00776757",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 8700,
+            "cycle": 2022,
+            "contributionDate": "2022-05-23"
+          },
+          {
+            "committeeName": "LAXALT FOR SENATE",
+            "committeeId": "C00787135",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 5800,
+            "cycle": 2022,
+            "contributionDate": "2022-02-04"
+          },
+          {
+            "committeeName": "TEAM JOSH",
+            "committeeId": "C00770040",
+            "committeeParty": null,
+            "committeeType": "N",
+            "amount": 796,
+            "cycle": 2022,
+            "contributionDate": "2021-09-28"
+          },
+          {
+            "committeeName": "ROUNDS FOR SENATE",
+            "committeeId": "C00532465",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 5600,
+            "cycle": 2020,
+            "contributionDate": "2019-10-29"
+          },
+          {
+            "committeeName": "BEN SASSE FOR U.S. SENATE, INC.",
+            "committeeId": "C00547976",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 5600,
+            "cycle": 2020,
+            "contributionDate": "2019-10-24"
+          },
+          {
+            "committeeName": "GREG FOR MONTANA",
+            "committeeId": "C00631945",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 10800,
+            "cycle": 2018,
+            "contributionDate": "2018-03-28"
+          },
+          {
+            "committeeName": "NEBRASKA SANDHILLS PAC",
+            "committeeId": "C00540054",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 5000,
+            "cycle": 2018,
+            "contributionDate": "2017-09-06"
+          },
+          {
+            "committeeName": "DON BACON FOR CONGRESS",
+            "committeeId": "C00575167",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2016-05-04"
+          },
+          {
+            "committeeName": "DEB FISCHER FOR US SENATE",
+            "committeeId": "C00498907",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2016-03-28"
+          },
+          {
+            "committeeName": "JOAN MCCARTHY LASONDE FOR CONGRESS",
+            "committeeId": "C00591149",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2016-03-18"
+          },
+          {
+            "committeeName": "FRIENDS OF PAT TOOMEY",
+            "committeeId": "C00461046",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 1000,
+            "cycle": 2016,
+            "contributionDate": "2016-03-23"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
+      }
+    },
+    {
+      "id": "vince-mcmahon",
+      "canonicalName": "MCMAHON, VINCENT",
+      "displayName": "Vince McMahon",
+      "aliases": [
+        "Vince McMahon",
+        "Vincent Mcmahon",
+        "Vincent McMahon",
+        "Vincent K McMahon"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "MCMAHON, VINCENT",
+        "MCMAHON, VINCE",
+        "MCMAHON, VINCENT K"
+      ],
+      "associatedEntityIds": [],
+      "rolesByEntity": {},
+      "primaryEmployer": "WWE INC.",
+      "primaryOccupation": "CHAIRMAN & C.E.O.",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Reviewed for WWE/TKO link. CNBC reported Vince McMahon resigned from TKO and WWE roles in January 2024; no live WWE/TKO entity exists in the current V1 graph, so no accepted link was added in this pass.",
+      "primaryState": "CT",
+      "donationSummary": {
+        "totalR": 99700,
+        "totalD": 0,
+        "totalO": 5000,
+        "recentCycleR": 99700,
+        "recentCycleD": 0,
+        "recentCycleO": 5000,
+        "recentCycle": "2015-16",
+        "activeCycles": [
+          2016
+        ],
+        "raw": [
+          {
+            "committeeName": "REPUBLICAN NATIONAL COMMITTEE",
+            "committeeId": "C00003418",
+            "committeeParty": "REP",
+            "committeeType": "Y",
+            "amount": 67300,
+            "cycle": 2016,
+            "contributionDate": "2015-08-27"
+          },
+          {
+            "committeeName": "CLAY COPE FOR CONGRESS",
+            "committeeId": "C00605659",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 10800,
+            "cycle": 2016,
+            "contributionDate": "2016-07-18"
+          },
+          {
+            "committeeName": "FRIENDS OF JOE HECK PAC",
+            "committeeId": "C00580688",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2015-11-19"
+          },
+          {
+            "committeeName": "RICHARD BURR COMMITTEE; THE",
+            "committeeId": "C00385526",
+            "committeeParty": "REP",
+            "committeeType": "S",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2015-05-07"
+          },
+          {
+            "committeeName": "PORTPAC",
+            "committeeId": "C00458463",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 5400,
+            "cycle": 2016,
+            "contributionDate": "2015-04-29"
+          },
+          {
+            "committeeName": "LEADERSHIP CONNECTICUT PAC",
+            "committeeId": "C00499863",
+            "committeeParty": null,
+            "committeeType": "Q",
+            "amount": 5000,
+            "cycle": 2016,
+            "contributionDate": "2015-04-15"
+          },
+          {
+            "committeeName": "DON BACON FOR CONGRESS",
+            "committeeId": "C00575167",
+            "committeeParty": "REP",
+            "committeeType": "H",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2016-06-17"
+          },
+          {
+            "committeeName": "UTAH LOVE PAC",
+            "committeeId": "C00505776",
+            "committeeParty": "REP",
+            "committeeType": "N",
+            "amount": 2700,
+            "cycle": 2016,
+            "contributionDate": "2015-06-17"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
+      }
+    },
+    {
+      "id": "leon-cooperman",
+      "canonicalName": "COOPERMAN, LEON",
+      "displayName": "Leon Cooperman",
+      "aliases": [
+        "Leon Cooperman"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "COOPERMAN, LEON",
+        "COOPERMAN, LEON G"
+      ],
+      "associatedEntityIds": [],
+      "rolesByEntity": {},
+      "primaryEmployer": "RETIRED",
+      "primaryOccupation": "RETIRED",
+      "lastVerifiedDate": "2026-04-21",
+      "verificationStatus": "manual",
+      "notes": "Manual add for review completeness. No accepted entity link: Omega Advisors is not in the live graph and, as a private investment office, does not pass the ordinary consumer-spending economic-benefit test for this app surface.",
+      "primaryState": "FL",
+      "donationSummary": {
+        "totalR": 11000,
+        "totalD": 8300,
+        "totalO": 5000,
+        "recentCycleR": 1000,
+        "recentCycleD": 0,
+        "recentCycleO": 0,
+        "recentCycle": "2023-24",
+        "activeCycles": [
+          2016,
+          2018,
+          2022,
+          2024
+        ],
+        "raw": [
+          {
+            "committeeName": "CHRIS CHRISTIE FOR PRESIDENT, INC.",
+            "committeeId": "C00842237",
+            "committeeParty": "REP",
+            "committeeType": "P",
+            "amount": 1000,
+            "cycle": 2024,
+            "contributionDate": "2023-08-23"
+          },
+          {
+            "committeeName": "WEST VIRGINIA PAC",
+            "committeeId": "C00486563",
+            "committeeParty": "DEM",
+            "committeeType": "V",
+            "amount": 5800,
+            "cycle": 2022,
+            "contributionDate": "2022-05-31"
+          },
+          {
+            "committeeName": "COUNTRY ROADS PAC",
+            "committeeId": "C00484402",
+            "committeeParty": null,
+            "committeeType": "V",
+            "amount": 5000,
+            "cycle": 2022,
+            "contributionDate": "2022-05-31"
+          },
+          {
+            "committeeName": "JOSH FOR JERSEY",
+            "committeeId": "C00573949",
+            "committeeParty": "DEM",
+            "committeeType": "H",
+            "amount": 500,
+            "cycle": 2022,
+            "contributionDate": "2021-08-06"
+          },
+          {
+            "committeeName": "NEW REPUBLICAN PAC",
+            "committeeId": "C00544544",
+            "committeeParty": "REP",
+            "committeeType": "O",
+            "amount": 10000,
+            "cycle": 2018,
+            "contributionDate": "2018-07-09"
+          },
+          {
+            "committeeName": "HILLARY FOR AMERICA",
+            "committeeId": "C00575795",
+            "committeeParty": "DEM",
+            "committeeType": "P",
+            "amount": 2000,
+            "cycle": 2016,
+            "contributionDate": "2016-02-12"
+          }
+        ],
+        "lastUpdated": "2026-04-21"
       }
     }
   ]
