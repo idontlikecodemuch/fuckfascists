@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "totalPeople": 1055,
+    "totalPeople": 1056,
     "updatedAt": "2026-04-29",
     "formatVersion": "1.3",
     "description": "Individual executive and donor records for personal FEC contribution tracking. Separate from corporate PAC data in entities.json.",
@@ -42,7 +42,7 @@
     },
     "duplicateKeysCollapsed": 0,
     "duplicateDisplayNamesCollapsed": 3,
-    "linkedPeople": 109,
+    "linkedPeople": 110,
     "uniqueEntityIds": 80,
     "forwardReferencedEntityIds": [
       "baupost-group",
@@ -51,7 +51,7 @@
       "pritzker-group"
     ],
     "hydrationStatus": "partial",
-    "hydratedPeople": 1054,
+    "hydratedPeople": 1055,
     "partyResolutionMethod": "committee.party when present, then curated committee-id overrides for obvious partisan PACs, then limited committee-name overrides for ACTBLUE/WINRED.",
     "bulkHydrationCycles": [
       2016,
@@ -72,7 +72,7 @@
     "committeeMasterFiles": [],
     "entityLinkMode": "v2-canonical",
     "liveEntityLinkMode": "v1-live-only",
-    "liveLinkedPeople": 105,
+    "liveLinkedPeople": 106,
     "liveUniqueEntityIds": 76,
     "deferredEntityLinkCount": 4,
     "deferredForwardReferencedEntityIds": [
@@ -2293121,6 +2293121,178 @@
             "amount": 500,
             "cycle": 2016,
             "contributionDate": "2015-07-10"
+          }
+        ],
+        "lastUpdated": "2026-04-29"
+      }
+    },
+    {
+      "id": "joel-simkhai",
+      "canonicalName": "SIMKHAI, JOEL",
+      "displayName": "Joel Simkhai",
+      "aliases": [
+        "Joel Simkhai",
+        "Joel Simkhai-Strauss"
+      ],
+      "fecContributorId": null,
+      "fecSearchNames": [
+        "SIMKHAI, JOEL",
+        "SIMKHAI STRAUSS, JOEL",
+        "SIMKHAI-STRAUSS, JOEL"
+      ],
+      "associatedEntityIds": [
+        "grindr"
+      ],
+      "rolesByEntity": {
+        "grindr": {
+          "role": "Founder & Former CEO",
+          "startYear": 2009,
+          "endYear": 2018,
+          "benefitBasis": "founder_stake",
+          "isCurrent": false,
+          "ownershipPct": null,
+          "confidence": "high",
+          "notes": "Grindr's 2018 acquisition release says Kunlun bought the remaining stake from founder Joel Simkhai and that Simkhai exited the company."
+        }
+      },
+      "primaryEmployer": "NOT EMPLOYED",
+      "primaryOccupation": "NOT EMPLOYED",
+      "lastVerifiedDate": "2026-04-29",
+      "verificationStatus": "manual",
+      "notes": "Manual add for Grindr founder request. Grindr's 2018 acquisition release identifies Simkhai as founder/CEO and says he exited after Kunlun purchased the remaining stake.",
+      "primaryState": "NY",
+      "donationSummary": {
+        "totalR": 0,
+        "totalD": 73630,
+        "totalO": 600,
+        "recentCycleR": 0,
+        "recentCycleD": 42000,
+        "recentCycleO": 0,
+        "recentCycle": "2025-26",
+        "activeCycles": [
+          2016,
+          2020,
+          2022,
+          2024,
+          2026
+        ],
+        "raw": [
+          {
+            "committeeName": "TORCHLIGHT PAC",
+            "committeeId": "C00922617",
+            "committeeParty": "DEM",
+            "committeeType": "N",
+            "amount": 21000,
+            "cycle": 2026,
+            "contributionDate": "2025-10-08"
+          },
+          {
+            "committeeName": "ACTBLUE",
+            "committeeId": "C00401224",
+            "committeeParty": "DEM",
+            "committeeType": "V",
+            "amount": 21000,
+            "cycle": 2026,
+            "contributionDate": "2025-10-08"
+          },
+          {
+            "committeeName": "HARRIS VICTORY FUND",
+            "committeeId": "C00744946",
+            "committeeParty": "DEM",
+            "committeeType": "N",
+            "amount": 17400,
+            "cycle": 2024,
+            "contributionDate": "2024-09-17"
+          },
+          {
+            "committeeName": "FAIR FIGHT",
+            "committeeId": "C00693515",
+            "committeeParty": null,
+            "committeeType": "V",
+            "amount": 100,
+            "cycle": 2022,
+            "contributionDate": "2020-12-31"
+          },
+          {
+            "committeeName": "HARRIS VICTORY FUND",
+            "committeeId": "C00744946",
+            "committeeParty": "DEM",
+            "committeeType": "N",
+            "amount": 5600,
+            "cycle": 2020,
+            "contributionDate": "2020-08-26"
+          },
+          {
+            "committeeName": "ACTBLUE",
+            "committeeId": "C00401224",
+            "committeeParty": "DEM",
+            "committeeType": "V",
+            "amount": 2600,
+            "cycle": 2020,
+            "contributionDate": "2020-12-28"
+          },
+          {
+            "committeeName": "DNC SERVICES CORP / DEMOCRATIC NATIONAL COMMITTEE",
+            "committeeId": "C00010603",
+            "committeeParty": "DEM",
+            "committeeType": "Y",
+            "amount": 2400,
+            "cycle": 2020,
+            "contributionDate": "2019-06-16"
+          },
+          {
+            "committeeName": "JON OSSOFF FOR SENATE",
+            "committeeId": "C00718866",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 1000,
+            "cycle": 2020,
+            "contributionDate": "2020-12-28"
+          },
+          {
+            "committeeName": "WIN THE ERA PAC",
+            "committeeId": "C00697441",
+            "committeeParty": "DEM",
+            "committeeType": "N",
+            "amount": 830,
+            "cycle": 2020,
+            "contributionDate": "2020-02-04"
+          },
+          {
+            "committeeName": "FIGHT FOR THE PEOPLE PAC",
+            "committeeId": "C00703975",
+            "committeeParty": "DEM",
+            "committeeType": "N",
+            "amount": 550,
+            "cycle": 2020,
+            "contributionDate": "2020-08-31"
+          },
+          {
+            "committeeName": "FAIR FIGHT",
+            "committeeId": "C00693515",
+            "committeeParty": null,
+            "committeeType": "V",
+            "amount": 500,
+            "cycle": 2020,
+            "contributionDate": "2020-09-24"
+          },
+          {
+            "committeeName": "WARNOCK FOR GEORGIA",
+            "committeeId": "C00736876",
+            "committeeParty": "DEM",
+            "committeeType": "S",
+            "amount": 250,
+            "cycle": 2020,
+            "contributionDate": "2020-11-09"
+          },
+          {
+            "committeeName": "HILLARY FOR AMERICA",
+            "committeeId": "C00575795",
+            "committeeParty": "DEM",
+            "committeeType": "P",
+            "amount": 1000,
+            "cycle": 2016,
+            "contributionDate": "2016-11-05"
           }
         ],
         "lastUpdated": "2026-04-29"
