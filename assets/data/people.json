@@ -874672,7 +874672,16 @@
       "associatedEntityIds": [
         "zumiez"
       ],
-      "rolesByEntity": {},
+      "rolesByEntity": {
+        "zumiez": {
+          "role": "Chairman",
+          "startYear": null,
+          "endYear": null,
+          "benefitBasis": "executive",
+          "confidence": "medium",
+          "notes": "FEC employer/occupation fields list ZUMIEZ / CHAIRMAN."
+        }
+      },
       "primaryState": "WA",
       "primaryEmployer": "ZUMIEZ",
       "primaryOccupation": "CHAIRMAN",
@@ -1425005,7 +1425014,16 @@
       "associatedEntityIds": [
         "zumiez"
       ],
-      "rolesByEntity": {},
+      "rolesByEntity": {
+        "zumiez": {
+          "role": "Chairman",
+          "startYear": null,
+          "endYear": null,
+          "benefitBasis": "executive",
+          "confidence": "medium",
+          "notes": "FEC employer/occupation fields list ZUMIEZ / CHAIRMAN."
+        }
+      },
       "primaryState": "WA",
       "primaryEmployer": "ZUMIEZ",
       "primaryOccupation": "CHAIRMAN",
