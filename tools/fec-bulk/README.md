@@ -11,6 +11,11 @@ The runtime donation pipeline is rebuilt from six complete FEC bulk datasets for
 
 Do not append transactions to an earlier extract. FEC archives can change through amendments, late filings, and metadata corrections. Download complete archives, validate them, replace the extracts, and rehydrate from scratch.
 
+## Requirements
+
+- `ripgrep` (`rg`) on `PATH`; both hydrators spawn it. `brew install ripgrep`.
+- The corpus location comes from `FEC_BULK_DIR` in `.env` (see `.env.example`); unset, it is this directory. Generated reports go to `FEC_REPORTS_DIR`. On an external drive, check the link speed first (`system_profiler SPUSBDataType`): at USB 2 speed a full install takes about an hour.
+
 ## Disk and network
 
 The August 18, 2026 six-cycle download was `21.85 GB` compressed and approximately `106 GB` extracted. Keep at least one large cycle of temporary headroom. Install cycles sequentially; do not extract the complete archive set beside the existing corpus.
