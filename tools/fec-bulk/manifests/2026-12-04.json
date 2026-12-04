@@ -1,0 +1,307 @@
+{
+  "generatedAt": "2026-12-04T17:27:11Z",
+  "source": "https://www.fec.gov/files/bulk-downloads/",
+  "cycles": [
+    2016,
+    2018,
+    2020,
+    2022,
+    2024,
+    2026
+  ],
+  "totalCompressedBytes": 22458319139,
+  "refreshedArchives": 36,
+  "zipIntegrity": "unzip -tq passed for all 36 archives; sizes match remote Content-Length",
+  "installation": "All six cycles installed with scripts/install-fec-bulk-cycle.mjs onto a corpus that held only the cm/cn/ccl masters (the November 2026 Mac migration left out the pas2/oth/indiv extracts)",
+  "archiveRetention": "Archives removed after validation and installation; the external drive cannot hold the extracted corpus plus all archives with headroom.",
+  "archives": [
+    {
+      "cycle": 2016,
+      "file": "cm16.zip",
+      "bytes": 732154,
+      "lastModified": "2020-12-31T07:36:50Z",
+      "sha256": "484c9c1f90557dfbb81d837b3c05ccf0f6e94905686c2f14f7f23a27d8833063",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2016,
+      "file": "cn16.zip",
+      "bytes": 271705,
+      "lastModified": "2020-12-31T07:36:46Z",
+      "sha256": "7dd5b2df23b83ca408d9abd11f02486209c3bf638b3cf601ac13b0e5d19f51da",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2016,
+      "file": "ccl16.zip",
+      "bytes": 66791,
+      "lastModified": "2020-12-31T07:36:56Z",
+      "sha256": "c021139395be2ffacc93ade7d0846207637819aafc9fdeb413f27d8efe87537a",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2016,
+      "file": "pas216.zip",
+      "bytes": 15450184,
+      "lastModified": "2022-10-18T15:03:02Z",
+      "sha256": "014b99fcf5a7eb851fdb11fab50a20198164954e7f210da2ccece3bb582532af",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2016,
+      "file": "oth16.zip",
+      "bytes": 79578850,
+      "lastModified": "2022-10-18T15:03:13Z",
+      "sha256": "a2419dc2fa1ea297f8e60dd935cb45e5346591482a77e1f22405144a5aa14543",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2016,
+      "file": "indiv16.zip",
+      "bytes": 1491695257,
+      "lastModified": "2022-10-16T15:14:05Z",
+      "sha256": "c409dad5ce7667d58cb62a2d39ed616929188dc5aae078a6c74fb0247b4c29c9",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2018,
+      "file": "cm18.zip",
+      "bytes": 809262,
+      "lastModified": "2022-12-31T07:18:18Z",
+      "sha256": "66a7aada4013c7e3d4229b865ad506609298e45a31dd8c4f676184003bb878d0",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2018,
+      "file": "cn18.zip",
+      "bytes": 271951,
+      "lastModified": "2022-12-31T07:18:14Z",
+      "sha256": "fba6302a5c6649b8f3297a6aa8691cebf124a8788bdb12697107bc5ba55a0cd6",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2018,
+      "file": "ccl18.zip",
+      "bytes": 75250,
+      "lastModified": "2022-12-31T07:18:23Z",
+      "sha256": "6704d162d288a003fd2264a20dd5e65f120c74093e5ccfbb27b078c5c3b010ec",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2018,
+      "file": "pas218.zip",
+      "bytes": 12556308,
+      "lastModified": "2022-12-25T21:49:49Z",
+      "sha256": "5fee204a918b4546ba04d9f05e608a8fc734d2d6b42c9625215a1b1c2932fdd0",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2018,
+      "file": "oth18.zip",
+      "bytes": 35253493,
+      "lastModified": "2022-12-25T21:49:58Z",
+      "sha256": "7ea49a35ed8a8db96b096026010c6af6e2c3c0405c4b6cf66ea74fb2089f0cf3",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2018,
+      "file": "indiv18.zip",
+      "bytes": 1599886501,
+      "lastModified": "2022-12-25T21:49:35Z",
+      "sha256": "9de143ee9ef2ee0af9306e97b7b900de170cbfd4f1cef444b75ae1b26623ae6c",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2020,
+      "file": "cm20.zip",
+      "bytes": 782585,
+      "lastModified": "2024-12-31T07:06:40Z",
+      "sha256": "70a1849958e1b75d6b194c782b7e6b5713070340bd2424df69f02356562e8d10",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2020,
+      "file": "cn20.zip",
+      "bytes": 283545,
+      "lastModified": "2024-12-31T07:06:36Z",
+      "sha256": "f0229bb4e6b8030b074972ffb27fa163b195729b31f1276005ecca31a0728a39",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2020,
+      "file": "ccl20.zip",
+      "bytes": 76498,
+      "lastModified": "2024-12-31T07:06:44Z",
+      "sha256": "24368dbc335b551d3b836c401b8765825209d8f5c7c2ff047f9f8f3585433039",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2020,
+      "file": "pas220.zip",
+      "bytes": 28978598,
+      "lastModified": "2024-12-29T22:08:51Z",
+      "sha256": "7a8355e2cdae6c4bf0e79fcbd8fe6276d559f886bfe6f8d4e45d64aa393aa1a2",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2020,
+      "file": "oth20.zip",
+      "bytes": 232936142,
+      "lastModified": "2024-12-29T22:09:53Z",
+      "sha256": "039ca33db6450d4ab585cc1ec2111fb1d5d6f93581c4e849df5a8e8e08973ff2",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2020,
+      "file": "indiv20.zip",
+      "bytes": 5865170563,
+      "lastModified": "2024-12-29T22:08:04Z",
+      "sha256": "df8af5cb14f32ccfb24897091512780b8c9609f0f95bfabcbe157410284c67ff",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2022,
+      "file": "cm22.zip",
+      "bytes": 838217,
+      "lastModified": "2026-12-04T06:39:46Z",
+      "sha256": "341405a74d376faaf305af0eb209b4ed894e3c3f06032577ecf51738b000cf72",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2022,
+      "file": "cn22.zip",
+      "bytes": 313237,
+      "lastModified": "2026-12-04T06:39:42Z",
+      "sha256": "17d7b6f1b6b6314fdf56b731444db0836ceb3dacb0c0287b02bcc0a16a15504e",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2022,
+      "file": "ccl22.zip",
+      "bytes": 84083,
+      "lastModified": "2026-12-04T06:39:51Z",
+      "sha256": "c276398759c7f9a073f0fd1d71729f18b6a5aac4ef8ad13a17792f8b2f9a10dd",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2022,
+      "file": "pas222.zip",
+      "bytes": 25519690,
+      "lastModified": "2026-11-29T17:55:23Z",
+      "sha256": "b36bcdb310f23747c83aa5abbe989c2a7c607ff62fed267d4b6f9fd960deae5d",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2022,
+      "file": "oth22.zip",
+      "bytes": 146758225,
+      "lastModified": "2026-11-29T17:56:03Z",
+      "sha256": "4cba15cde21f24c7ca9497dcabf1360e0d0123deb0274c973860d8b3554b9a7f",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2022,
+      "file": "indiv22.zip",
+      "bytes": 5218277504,
+      "lastModified": "2026-11-29T17:54:43Z",
+      "sha256": "7313fedb40643f95a0550b49852cf26f2d6b52dde21b67879075fef2930a9adf",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2024,
+      "file": "cm24.zip",
+      "bytes": 883375,
+      "lastModified": "2026-12-04T06:39:47Z",
+      "sha256": "2af4fcef1cae621a973fcbe0e70b86cbc497f345efbaeaebe3cb2883a353b780",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2024,
+      "file": "cn24.zip",
+      "bytes": 356337,
+      "lastModified": "2026-12-04T06:39:43Z",
+      "sha256": "a23a42a6e31d8d3d6b03a3d3a9f81fe454f17815a3e3b36ea39a0bca4cda940d",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2024,
+      "file": "ccl24.zip",
+      "bytes": 94262,
+      "lastModified": "2026-12-04T06:39:52Z",
+      "sha256": "112562fde504ca480732a73ee55268ded05e0ca8e6b92eb0c92453e82f1bbd9e",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2024,
+      "file": "pas224.zip",
+      "bytes": 24508966,
+      "lastModified": "2026-11-29T19:37:43Z",
+      "sha256": "2e4a101c463a0c46d9a76765636f2b39f703224fac8c099f7ccdf23f3a1f2439",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2024,
+      "file": "oth24.zip",
+      "bytes": 505095939,
+      "lastModified": "2026-11-29T19:39:49Z",
+      "sha256": "4bfafc1cf9c03a9b0eb380800f8d079d6031f17cc02b97254af799434668a6c8",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2024,
+      "file": "indiv24.zip",
+      "bytes": 4234654026,
+      "lastModified": "2026-11-29T19:37:06Z",
+      "sha256": "71b5018d5d38a25a3e691800247b09689f41d5e1cbbddd9fb388a70e89dd384b",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2026,
+      "file": "cm26.zip",
+      "bytes": 884726,
+      "lastModified": "2026-12-04T06:39:49Z",
+      "sha256": "460805ed8ac8dd50c874d1e3e7b3379eca60440c59ddbf10e2eb0bc52c1fe760",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2026,
+      "file": "cn26.zip",
+      "bytes": 315819,
+      "lastModified": "2026-12-04T06:39:44Z",
+      "sha256": "65c3f95cfd0bddb3bbd5e61a4fa08f6e4deed0c3aa38b11adeabda6bcbab15d5",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2026,
+      "file": "ccl26.zip",
+      "bytes": 91297,
+      "lastModified": "2026-12-04T06:39:53Z",
+      "sha256": "648c494eccea844e6338d657aeba50211d3f1c883be5770710a445e98cf76154",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2026,
+      "file": "pas226.zip",
+      "bytes": 9578560,
+      "lastModified": "2026-11-29T17:19:10Z",
+      "sha256": "261c93a530dafc3cc43fdc57d34cc2a8d27559654103bcb64c5c6be6095361d3",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2026,
+      "file": "oth26.zip",
+      "bytes": 227958679,
+      "lastModified": "2026-11-29T17:20:27Z",
+      "sha256": "75380f7a1d61fe66de62dd8f936e88f8d5244c2d7a31fba814450af0778c6e78",
+      "downloadedOn": "2026-12-04"
+    },
+    {
+      "cycle": 2026,
+      "file": "indiv26.zip",
+      "bytes": 2697230560,
+      "lastModified": "2026-11-29T17:18:44Z",
+      "sha256": "c37c9bea59b7ebc23c6406df229390c86fc70c88b5953ec4e9d6a047ad69d087",
+      "downloadedOn": "2026-12-04"
+    }
+  ]
+}
