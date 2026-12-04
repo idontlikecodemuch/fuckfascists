@@ -13,6 +13,7 @@ Usage:
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -20,10 +21,11 @@ from PIL import Image
 
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
 REPO_ROOT = TOOL_DIR.parent.parent
 
 SOURCES = {
-    "processed": TOOL_DIR / "output" / "processed",
+    "processed": OUTPUT_DIR / "processed",
     "deployed":  REPO_ROOT / "assets" / "pixel" / "sprites",
     "hires":     REPO_ROOT / "assets" / "pixel" / "sprites-hires",
 }
@@ -67,7 +69,7 @@ def main() -> None:
     args = parser.parse_args()
 
     source_dir = SOURCES[args.source]
-    output_path = args.output or (TOOL_DIR / "output" / "manifest.json")
+    output_path = args.output or (OUTPUT_DIR / "manifest.json")
 
     if not source_dir.exists():
         print(f"ERROR: source directory not found: {source_dir}")

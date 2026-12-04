@@ -6,10 +6,10 @@ import path from 'node:path';
 
 import { COMMITTEE_PARTY_OVERRIDES } from './lib/committeePartyOverrides.mjs';
 import { buildQuery, matchesQueryAgainst, tokenize } from './lib/fecNameFuzz.mjs';
+import { BULK_ROOT, assertDir } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
-const BULK_ROOT = path.join(__dirname, '../tools/fec-bulk');
 const DEFAULT_CYCLES = [2016, 2018, 2020, 2022, 2024, 2026];
 const PERSON_SCHEMA_VERSION = '1.3';
 const RG_PATTERN_CHUNK_SIZE = 100;
@@ -631,6 +631,7 @@ async function writePeople(parsed, people, metaExtras = {}, outputPath = PEOPLE_
 }
 
 async function main() {
+  assertDir(BULK_ROOT, 'FEC bulk root (FEC_BULK_DIR)');
   const args = parseArgs(process.argv.slice(2));
   const parsed = JSON.parse(await readFile(PEOPLE_PATH, 'utf8'));
   const people = Array.isArray(parsed.people) ? parsed.people : Array.isArray(parsed) ? parsed : [];

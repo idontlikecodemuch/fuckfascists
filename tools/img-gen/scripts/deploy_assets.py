@@ -14,12 +14,14 @@ Usage:
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
-PROCESSED_ASSETS_DIR = TOOL_DIR / "output" / "processed" / "assets"
+OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
+PROCESSED_ASSETS_DIR = OUTPUT_DIR / "processed" / "assets"
 # Resolve app root: tools/img-gen/ → ../../ → repo root
 APP_PIXEL_DIR = TOOL_DIR.parent.parent / "assets" / "pixel"
 

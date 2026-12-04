@@ -6,11 +6,11 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import { loadLine29Classifier } from './lib/line29Classifier.mjs';
+import { BULK_ROOT, assertDir } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const ENTITIES_PATH = path.join(ROOT, 'assets/data/entities.json');
-const BULK_ROOT = path.join(ROOT, 'tools/fec-bulk');
 const DEFAULT_CYCLES = [2016, 2018, 2020, 2022, 2024, 2026];
 const PATTERN_CHUNK_SIZE = 100;
 
@@ -462,6 +462,7 @@ function finalizeSummary(aggregate, committeeLookup, fallbackCommitteeName = '')
 }
 
 async function main() {
+  assertDir(BULK_ROOT, 'FEC bulk root (FEC_BULK_DIR)');
   const args = parseArgs(process.argv.slice(2));
   const cycleSet = new Set(args.cycles);
   const raw = JSON.parse(await readFile(args.input, 'utf8'));

@@ -38,7 +38,9 @@ function main() {
 
   const outDir = outDirArg
     ? path.resolve(outDirArg)
-    : path.resolve('tools/img-gen/output/research/wiki-portraits');
+    : process.env.IMG_GEN_OUTPUT_DIR
+      ? path.join(process.env.IMG_GEN_OUTPUT_DIR, 'research/wiki-portraits')
+      : path.resolve('tools/img-gen/output/research/wiki-portraits');
 
   fs.mkdirSync(outDir, { recursive: true });
 

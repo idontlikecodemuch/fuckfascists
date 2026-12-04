@@ -6,12 +6,13 @@ import {
   loadPeopleEntityOverrides,
   normalizeEntityRoleRecord,
 } from './lib/peopleEntityOverrides.mjs';
+import { REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
 const ENTITIES_PATH = path.join(__dirname, '../assets/data/entities.json');
-const DEFAULT_BULK_TOP_PATH = path.join(__dirname, '../tools/fec-bulk/reports/top-donors-bulk-1000.json');
-const DEFAULT_SUMMARY_PATH = path.join(__dirname, '../tools/fec-bulk/reports/top-donors-bulk-1000-merge-summary.json');
+const DEFAULT_BULK_TOP_PATH = path.join(REPORTS_DIR, 'top-donors-bulk-1000.json');
+const DEFAULT_SUMMARY_PATH = path.join(REPORTS_DIR, 'top-donors-bulk-1000-merge-summary.json');
 const DEFAULT_REVIEW_QUEUE_PATH = path.join(__dirname, '../tools/fec-bulk/reports/people-entity-review-queue.json');
 const FORMAT_VERSION = '1.3';
 const DISPLAY_SKIP_TOKENS = new Set(['MR', 'MRS', 'MS', 'MISS', 'DR', 'MD', 'PHD', 'DDS', 'DVM', 'ESQ']);

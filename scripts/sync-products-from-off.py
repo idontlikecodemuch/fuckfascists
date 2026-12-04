@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import struct
 import sys
@@ -18,8 +19,9 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PRODUCTS_PATH = REPO_ROOT / "assets/data/products.json"
 DEFAULT_ENTITIES_PATH = REPO_ROOT / "assets/data/entities.json"
-DEFAULT_ARCHIVE_PATH = REPO_ROOT / "tools/off-bulk/openfoodfacts-mongodbdump"
-DEFAULT_CHECKPOINT_DIR = REPO_ROOT / "tools/off-bulk/checkpoints"
+OFF_BULK_DIR = Path(os.environ.get("OFF_BULK_DIR", REPO_ROOT / "tools/off-bulk"))
+DEFAULT_ARCHIVE_PATH = OFF_BULK_DIR / "openfoodfacts-mongodbdump"
+DEFAULT_CHECKPOINT_DIR = OFF_BULK_DIR / "checkpoints"
 DEFAULT_CHECKPOINT_PATH = DEFAULT_CHECKPOINT_DIR / "products-off-sync.checkpoint.json"
 DEFAULT_SNAPSHOT_PATH = DEFAULT_CHECKPOINT_DIR / "products-off-sync.partial.json"
 DEFAULT_RESULTS_PATH = DEFAULT_CHECKPOINT_DIR / "products-off-sync.results.json"

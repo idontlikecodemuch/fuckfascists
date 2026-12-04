@@ -16,10 +16,9 @@ import {
   roundCurrency,
   today,
 } from './lib/data-classification/common.mjs';
+import { BULK_ROOT, REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BULK_ROOT = path.join(__dirname, '../tools/fec-bulk');
-const REPORTS_DIR = path.join(BULK_ROOT, 'reports');
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
 const BENEFICIARY_SPEC_PATH = path.join(
   __dirname,

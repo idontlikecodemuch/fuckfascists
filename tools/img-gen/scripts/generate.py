@@ -31,7 +31,8 @@ import time
 from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
-FRAMES_DIR = TOOL_DIR / "output" / "raw" / "frames"
+OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
+FRAMES_DIR = OUTPUT_DIR / "raw" / "frames"
 
 
 def _load_env() -> None:

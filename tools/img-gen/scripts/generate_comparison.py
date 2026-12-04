@@ -37,7 +37,8 @@ from pathlib import Path
 from PIL import Image
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
-COMPARISON_DIR = TOOL_DIR / "output" / "comparison"
+OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
+COMPARISON_DIR = OUTPUT_DIR / "comparison"
 
 DEFAULT_CHARACTERS = [
     "bob-iger",

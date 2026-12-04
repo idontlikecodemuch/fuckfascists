@@ -24,13 +24,14 @@ Output:
 from __future__ import annotations
 
 import math
+import os
 import random
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-MAIN_REPO = Path.home() / "fuckfascists"
-OUT_DIR = REPO_ROOT / "tools" / "img-gen" / "output" / "scorecard"
+MAIN_REPO = REPO_ROOT
+OUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", REPO_ROOT / "tools" / "img-gen" / "output")) / "scorecard"
 FONT_DIR = MAIN_REPO / "assets" / "fonts"
 SPRITE_DIR = MAIN_REPO / "assets" / "pixel" / "sprites"
 SCORECARD_ASSETS = MAIN_REPO / "assets" / "pixel" / "scorecard"

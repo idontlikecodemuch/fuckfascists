@@ -12,10 +12,10 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
-const REPORTS_DIR = path.join(__dirname, '../tools/fec-bulk/reports');
 const FEC_BASE = 'https://api.open.fec.gov/v1';
 const DEFAULT_PERSON_ID = 'jeff-bezos';
 const DEFAULT_CYCLE_FLOOR = 2016;

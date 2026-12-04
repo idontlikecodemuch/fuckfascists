@@ -24,6 +24,7 @@ Usage (single file):
 from __future__ import annotations
 
 import colorsys
+import os
 import sys
 from collections import deque
 from pathlib import Path
@@ -32,8 +33,9 @@ from typing import Iterable, List, Sequence, Tuple
 from PIL import Image
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = TOOL_DIR / "output" / "raw"
-PROCESSED_DIR = TOOL_DIR / "output" / "processed"
+OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
+RAW_DIR = OUTPUT_DIR / "raw"
+PROCESSED_DIR = OUTPUT_DIR / "processed"
 
 Coord = Tuple[int, int]
 

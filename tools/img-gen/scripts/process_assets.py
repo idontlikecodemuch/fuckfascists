@@ -34,6 +34,7 @@ Usage:
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -49,8 +50,9 @@ _rm_spec.loader.exec_module(_rm_mod)
 _do_key = _rm_mod.remove_magenta
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
-RAW_ASSETS_DIR = TOOL_DIR / "output" / "raw" / "UI Elements"
-PROCESSED_ASSETS_DIR = TOOL_DIR / "output" / "new"
+OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
+RAW_ASSETS_DIR = OUTPUT_DIR / "raw" / "UI Elements"
+PROCESSED_ASSETS_DIR = OUTPUT_DIR / "new"
 
 
 def _load_json(path: Path) -> object:

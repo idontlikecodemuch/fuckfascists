@@ -2,11 +2,12 @@ import { access, mkdir, mkdtemp, readdir, rename, rm, stat } from 'node:fs/promi
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { ARCHIVE_DIR, BULK_ROOT, assertDir } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
-const DEFAULT_ARCHIVE_DIR = path.join(ROOT, 'tools/fec-bulk/downloads-2026-08-18');
-const DEFAULT_BULK_ROOT = path.join(ROOT, 'tools/fec-bulk');
+const DEFAULT_ARCHIVE_DIR = ARCHIVE_DIR;
+const DEFAULT_BULK_ROOT = BULK_ROOT;
 
 const CYCLE_CONFIG = {
   2016: { yy: '16', legacySuffix: '' },
@@ -79,6 +80,7 @@ async function directoryBytes(dirPath) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  assertDir(args.bulkRoot, 'FEC bulk root (FEC_BULK_DIR / --bulk-root)');
   const config = CYCLE_CONFIG[args.cycle];
   const archiveNames = {
     cm: `cm${config.yy}.zip`,

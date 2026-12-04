@@ -8,12 +8,11 @@ import {
   buildPeopleReport,
 } from './lib/data-classification/staging-baseline-report.mjs';
 import { buildStagingBaselineMarkdown } from './lib/data-classification/staging-baseline-markdown.mjs';
+import { BULK_ROOT, REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
 const ENTITIES_PATH = path.join(__dirname, '../assets/data/entities.json');
-const BULK_ROOT = path.join(__dirname, '../tools/fec-bulk');
-const REPORTS_DIR = path.join(BULK_ROOT, 'reports');
 const VERIFICATION_REPORT_PATH = path.join(
   REPORTS_DIR,
   'committee-party-verification-2026-04-03.md'

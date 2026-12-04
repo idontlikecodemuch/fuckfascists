@@ -15,15 +15,16 @@ Sentence structure (legacy): "I FCKd [grid] 15× this week"
 """
 
 import math
+import os
 import random
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-MAIN_REPO = Path.home() / "fuckfascists"
+MAIN_REPO = REPO_ROOT
 REF_DIR = MAIN_REPO / "tools" / "img-gen" / "reference"
-OUT_DIR = REPO_ROOT / "tools" / "img-gen" / "output" / "scorecard"
+OUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", REPO_ROOT / "tools" / "img-gen" / "output")) / "scorecard"
 FONT_DIR = MAIN_REPO / "assets" / "fonts"
 SPRITE_DIR = MAIN_REPO / "assets" / "pixel" / "sprites"
 

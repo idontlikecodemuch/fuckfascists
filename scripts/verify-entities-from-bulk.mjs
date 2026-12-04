@@ -5,12 +5,12 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import { jaroWinkler } from './lib/jaroWinkler.mjs';
+import { BULK_ROOT, REPORTS_DIR, assertDir } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const ENTITIES_PATH = path.join(ROOT, 'assets/data/entities.json');
-const BULK_ROOT = path.join(ROOT, 'tools/fec-bulk');
-const REPORT_PATH = path.join(ROOT, 'tools/fec-bulk/reports/entity-bulk-verification-review.json');
+const REPORT_PATH = path.join(REPORTS_DIR, 'entity-bulk-verification-review.json');
 const CM_FILE_PATTERN = /^cm(?: \d+)?\.txt$/i;
 const DEFAULT_AUTO_THRESHOLD = 0.9;
 const DEFAULT_NEAR_THRESHOLD = 0.78;
@@ -342,6 +342,7 @@ function targetEntities(entities, args) {
 }
 
 async function main() {
+  assertDir(BULK_ROOT, 'FEC bulk root (FEC_BULK_DIR)');
   const args = parseArgs(process.argv.slice(2));
   const raw = JSON.parse(await readFile(args.input, 'utf8'));
   const entities = Array.isArray(raw) ? raw : raw.entities;

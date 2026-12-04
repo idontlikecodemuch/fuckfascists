@@ -5,11 +5,11 @@ import { spawn } from 'node:child_process';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { BULK_ROOT, REPORTS_DIR, assertDir } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
-const BULK_ROOT = path.join(__dirname, '../tools/fec-bulk');
-const DEFAULT_OUTPUT = path.join(BULK_ROOT, 'reports/top-donors-bulk-1000.json');
+const DEFAULT_OUTPUT = path.join(REPORTS_DIR, 'top-donors-bulk-1000.json');
 const DEFAULT_CYCLES = [2016, 2018, 2020, 2022, 2024, 2026];
 const DEFAULT_TOP = 1000;
 const DEFAULT_CONCURRENCY = 2;
@@ -603,6 +603,7 @@ async function buildTopDonors(files, top, concurrency = DEFAULT_CONCURRENCY, res
 }
 
 async function main() {
+  assertDir(BULK_ROOT, 'FEC bulk root (FEC_BULK_DIR)');
   const args = parseArgs(process.argv.slice(2));
   const parsedPeople = JSON.parse(await readFile(PEOPLE_PATH, 'utf8'));
   const people = Array.isArray(parsedPeople.people) ? parsedPeople.people : Array.isArray(parsedPeople) ? parsedPeople : [];

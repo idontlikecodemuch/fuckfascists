@@ -16,14 +16,16 @@ Output: output/raw/{id}.png
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from PIL import Image
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
-FRAMES_DIR = TOOL_DIR / "output" / "raw" / "frames"
-RAW_DIR = TOOL_DIR / "output" / "raw"
+OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
+FRAMES_DIR = OUTPUT_DIR / "raw" / "frames"
+RAW_DIR = OUTPUT_DIR / "raw"
 
 
 def _load_json(path: Path) -> object:

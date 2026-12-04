@@ -16,12 +16,11 @@
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { BULK_ROOT, REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
 const ENTITIES_PATH = path.join(__dirname, '../assets/data/entities.json');
-const BULK_ROOT = path.join(__dirname, '../tools/fec-bulk');
-const REPORTS_DIR = path.join(BULK_ROOT, 'reports');
 const COMMITTEE_MASTER_PATTERN = /^cm(?: \d+)?\.txt$/i;
 const MAX_DONOR_IDS_PER_COMMITTEE = 25;
 

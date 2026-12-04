@@ -3,11 +3,11 @@ import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { BULK_ROOT, REPORTS_DIR, assertDir } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
-const BULK_ROOT = path.join(__dirname, '../tools/fec-bulk');
-const DEFAULT_OUTPUT = path.join(BULK_ROOT, 'reports/people-bulk-compare.json');
+const DEFAULT_OUTPUT = path.join(REPORTS_DIR, 'people-bulk-compare.json');
 const DEFAULT_CYCLES = [2024];
 const DEFAULT_TOP = 5;
 const DEFAULT_RAW_LIMIT = 20;

@@ -7,9 +7,11 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
+import { BULK_ROOT } from './paths.mjs';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export const BULK_ROOT = path.join(__dirname, '../../tools/fec-bulk');
+export { BULK_ROOT };
 
 const CM_FILE_PATTERN = /^cm(?: \d+)?\.txt$/i;
 const INDIV_DIR_PATTERN = /^indiv\d{2}$/i;

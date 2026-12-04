@@ -10,10 +10,10 @@ import {
   today,
 } from './lib/data-classification/common.mjs';
 import { findLatestReport, replaceJsonSuffix } from './lib/data-classification/report-files.mjs';
+import { REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ENTITIES_PATH = path.join(__dirname, '../assets/data/entities.json');
-const REPORTS_DIR = path.join(__dirname, '../tools/fec-bulk/reports');
 const PAC_PREVIEW_PREFIX = 'pac-line23-rehydration-preview-';
 const INHERENTLY_PARTISAN_REPORT_PREFIX = 'inherently-partisan-staging-';
 const EXCLUDED_DISPLAY_LINES = new Set(['21B', '28A']);

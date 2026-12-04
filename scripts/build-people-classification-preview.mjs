@@ -13,10 +13,10 @@ import {
   today,
 } from './lib/data-classification/common.mjs';
 import { findLatestReport, replaceJsonSuffix } from './lib/data-classification/report-files.mjs';
+import { REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
-const REPORTS_DIR = path.join(__dirname, '../tools/fec-bulk/reports');
 const COMMITTEE_REPORT_PREFIX = 'committee-beneficiary-classification-';
 const INHERENTLY_PARTISAN_REPORT_PREFIX = 'inherently-partisan-staging-';
 

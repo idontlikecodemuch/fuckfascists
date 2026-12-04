@@ -33,10 +33,9 @@ import { findLatestReport } from './data-classification/report-files.mjs';
 import { loadCommitteeMasterMetadata } from './inherentlyPartisanSources.mjs';
 import { COMMITTEE_PARTY_OVERRIDES } from './committeePartyOverrides.mjs';
 import { jaroWinkler } from './jaroWinkler.mjs';
+import { REPORTS_DIR } from './paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BULK_ROOT = path.join(__dirname, '../../tools/fec-bulk');
-const REPORTS_DIR = path.join(BULK_ROOT, 'reports');
 const OPENSTATES_PATH = path.join(__dirname, '../../data/openstates/all-legislators.csv');
 
 const BENEFICIARY_REPORT_PREFIX = 'committee-beneficiary-classification-';

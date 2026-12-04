@@ -31,7 +31,7 @@ from PIL import Image
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = TOOL_DIR.parent.parent
-DEFAULT_OUTPUT_DIR = TOOL_DIR / "output"
+DEFAULT_OUTPUT_DIR = Path(os.environ.get("IMG_GEN_OUTPUT_DIR", TOOL_DIR / "output"))
 
 
 def _load_env() -> None:

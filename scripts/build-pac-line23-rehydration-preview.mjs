@@ -16,10 +16,9 @@ import {
   today,
 } from './lib/data-classification/common.mjs';
 import { findLatestReport } from './lib/data-classification/report-files.mjs';
+import { BULK_ROOT, REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BULK_ROOT = path.join(__dirname, '../tools/fec-bulk');
-const REPORTS_DIR = path.join(BULK_ROOT, 'reports');
 const ENTITIES_PATH = path.join(__dirname, '../assets/data/entities.json');
 const COMMITTEE_REPORT_PREFIX = 'committee-beneficiary-classification-';
 

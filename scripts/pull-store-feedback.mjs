@@ -13,10 +13,11 @@ import {
   writeJson,
   writeJsonl,
 } from './lib/storeFeedback/common.mjs';
+import { STORE_FEEDBACK_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.join(__dirname, '..');
-const DEFAULT_OUT = path.join(REPO_ROOT, 'tools/review/store-feedback');
+const DEFAULT_OUT = STORE_FEEDBACK_DIR;
 
 function usage() {
   console.log(`
