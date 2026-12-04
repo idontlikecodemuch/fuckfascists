@@ -14,15 +14,17 @@ This document is updated continuously. New instances should read this first — 
 
 ### Session: December 4, 2026 ET — FEC bulk refresh (full re-download, new Mac) and hydrator double-count fix
 
-**Branch:** `data/fec-refresh-2026-12-04` (not merged). Full record: `docs/FEC_BULK_REFRESH_2026-12-04.md`.
+**Branch:** `data/fec-refresh-2026-12-04`, fast-forwarded into `main` (`e706478`) and deleted the same day. Full record: `docs/FEC_BULK_REFRESH_2026-12-04.md`.
 
 **Refresh:** all 36 FEC archives (22.46 GB) downloaded, validated and installed on the external drive (`FEC_BULK_DIR`), because the Mac migration left out the large extracts. Entities and people rehydrated, classification re-applied, reconcile and strip run. 761 entities (242 dated 2026-12-04, fresh until about 2027-02-02), 1,114 people (15 new top-1,000 donors, none linked).
 
-**Fix:** both bulk hydrators counted a row once per ripgrep pattern chunk it matched. People totals were overstated by 16.3% on this corpus (902 of 1,114 people; 73 linked to a live entity); the entity side by 6 rows. Rows are now counted once by FEC `SUB_ID`. Every earlier refresh carried the error, so live card totals for entities with linked people are overstated until this merges (Bloomberg D $499.5M → $271.3M, Mountaire R $131.4M → $75.6M, Stephens R $111.0M → $59.1M; table in the refresh doc).
+**Fix:** both bulk hydrators counted a row once per ripgrep pattern chunk it matched. People totals were overstated by 16.3% on this corpus (902 of 1,114 people; 73 linked to a live entity); the entity side by 6 rows. Rows are now counted once by FEC `SUB_ID`. Every earlier refresh carried the error, so live card totals for entities with linked people were overstated until this merged (Bloomberg D $499.5M → $271.3M, Mountaire R $131.4M → $75.6M, Stephens R $111.0M → $59.1M; table in the refresh doc).
 
 **Also on the branch:** the migration's data-root path change (`scripts/lib/paths.mjs`), committed unchanged.
 
-**Owner next:** review the card changes and merge to `main` (the app and extension pick the data up within a day). Decide the two employer-inferred links left out (`john-stephens` → `stephens-inc`, `richard-masson` → `cigna`). One Jest test still fails on `main` (date-dependent; fixed on `feat/drop-alerts-permission`, which is also unmerged).
+**After the merge:** the large extracts (`indiv*`, `oth*`, `itpas2*`, about 106 GB) were deleted from the external drive at the owner's request; masters, manifests and reports remain, so the next refresh is a full download again.
+
+**Owner next:** decide the two employer-inferred links left out (`john-stephens` → `stephens-inc`, `richard-masson` → `cigna`). Removing the owner's name and local paths from tracked files and git history is queued for a separate session. One Jest test still fails on `main` (date-dependent; fixed on `feat/drop-alerts-permission`, which is also unmerged).
 
 ### Session: October 12, 2026 ET — Browser extension store readiness (Chrome, Firefox, Edge)
 

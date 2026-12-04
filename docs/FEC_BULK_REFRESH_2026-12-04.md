@@ -1,6 +1,6 @@
 # FEC Bulk Refresh - 2026-12-04
 
-Full refresh run 2026-12-04 ET on `data/fec-refresh-2026-12-04` (from `main` at `6743aa8`). Follows `tools/fec-bulk/README.md`; the previous refresh is `FEC_BULK_REFRESH_2026-10-12.md`.
+Full refresh run 2026-12-04 ET on `data/fec-refresh-2026-12-04` (from `main` at `6743aa8`), fast-forwarded into `main` the same day. Follows `tools/fec-bulk/README.md`; the previous refresh is `FEC_BULK_REFRESH_2026-10-12.md`.
 
 Unlike the last two refreshes this one is not data-only. It also carries a hydrator fix (double-counted rows) and the path change that lets the corpus live on an external drive. Both are described below.
 
@@ -11,7 +11,8 @@ Unlike the last two refreshes this one is not data-only. It also carries a hydra
 - Downloaded 36 archives (`22.46 GB`) to `downloads-2026-12-04/` on the external drive. All passed `unzip -tq`; sizes match the remote `Content-Length`; SHA-256 recorded.
 - Installed all six cycles with `scripts/install-fec-bulk-cycle.mjs --archive-dir=... --apply`, largest first, removing each cycle's archives after a clean install. By-date shards: 2016 12, 2018 13, 2020 38, 2022 34, 2024 32, 2026 22.
 - New manifest: `tools/fec-bulk/manifests/2026-12-04.json` (36 archives, all with `downloadedOn`).
-- Corpus: `107 GB` at `<external drive>/fuckfascists/tools/fec-bulk` (`FEC_BULK_DIR` in `.env`). Drive free space: 138 GB before, 32 GB after.
+- Corpus: `107 GB` on the external drive (`FEC_BULK_DIR` in `.env`). Drive free space: 138 GB before, 32 GB after.
+- After the merge to `main` the `indiv*`, `oth*` and `itpas2*` extracts were deleted at the owner's request (138 GB free again). The masters, manifests and reports remain. The next refresh must download all 36 archives again, not only the changed ones.
 
 ## Pipeline changes on this branch
 
