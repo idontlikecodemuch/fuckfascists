@@ -27,6 +27,7 @@ const FIELD = {
   contributionDate: 13,
   contributionAmount: 14,
   memoCode: 18,
+  subId: 20,
 };
 
 const COMMITTEE_FIELD = {
@@ -545,6 +546,12 @@ async function scanBulkFiles({ cycles, filesByCycle, personsByDistinctive, disti
     const files = filesByCycle.get(cycle) ?? [];
     console.log(`Scanning cycle ${cycle} (${files.length} files, ${distinctiveTokens.length} distinctive tokens)...`);
 
+    // Ripgrep emits a line once per pattern chunk it matches, and a chunk
+    // matches on any field: a row for "MUSK, ELON" in AUSTIN is emitted again
+    // by the chunk holding another donor's `|AUSTIN` token. Count each
+    // attributed row once per cycle, keyed by its unique FEC SUB_ID.
+    const attributedRowKeys = new Set();
+
     for (let index = 0; index < patternChunks.length; index += 1) {
       const patterns = patternChunks[index];
       console.log(`  pattern chunk ${index + 1}/${patternChunks.length}`);
@@ -553,6 +560,11 @@ async function scanBulkFiles({ cycles, filesByCycle, personsByDistinctive, disti
         meta.matchedLines += 1;
 
         const fields = rawLine.split('|');
+        const rowKey = fields[FIELD.subId] || rawLine;
+        if (attributedRowKeys.has(rowKey)) {
+          meta.duplicateLines += 1;
+          return;
+        }
         const contributorName = fields[FIELD.contributorName] ?? '';
         const fieldTokens = tokenize(contributorName);
         if (fieldTokens.length === 0) {
@@ -582,6 +594,7 @@ async function scanBulkFiles({ cycles, filesByCycle, personsByDistinctive, disti
           meta.missingMatches += 1;
           return;
         }
+        attributedRowKeys.add(rowKey);
         meta.includedRows += includeBulkRow(fields) ? 1 : 0;
         if (fields[FIELD.memoCode] === 'X') meta.excludedMemoRows += 1;
       });
@@ -654,6 +667,7 @@ async function main() {
     includedRows: 0,
     excludedMemoRows: 0,
     missingMatches: 0,
+    duplicateLines: 0,
   };
 
   await scanBulkFiles({
@@ -720,6 +734,7 @@ async function main() {
   console.log(`Selected: ${selectedPeople.length}`);
   console.log(`Hydrated from bulk: ${hydratedCount}`);
   console.log(`Missing bulk matches: ${missingCount}`);
+  console.log(`Rows skipped as cross-chunk duplicates: ${meta.duplicateLines}`);
   console.log(`Total hydrated people in file: ${totalHydratedPeople}/${nextPeople.length}`);
   console.log('─'.repeat(48));
   console.log(`people.json saved to ${args.output}`);

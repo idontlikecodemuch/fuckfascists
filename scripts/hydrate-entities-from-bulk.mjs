@@ -385,11 +385,27 @@ async function scanBulkFiles({ files, label, committeeIds, handleLine }) {
     PATTERN_CHUNK_SIZE
   );
 
+  // Ripgrep emits a line once per pattern chunk it matches, and a row can name
+  // tracked committees from two chunks (filer in one, OTHER_ID in another).
+  // Handle each row once, keyed by its unique FEC SUB_ID (the last field).
+  const seenRowKeys = new Set();
+  let duplicateLines = 0;
+  const handleOnce = (line) => {
+    const rowKey = line.slice(line.lastIndexOf('|') + 1) || line;
+    if (seenRowKeys.has(rowKey)) {
+      duplicateLines += 1;
+      return undefined;
+    }
+    seenRowKeys.add(rowKey);
+    return handleLine(line);
+  };
+
   console.log(`Scanning ${label} (${files.length} files, ${committeeIds.length} committees)...`);
   for (let index = 0; index < patternChunks.length; index += 1) {
     console.log(`  ${label} pattern chunk ${index + 1}/${patternChunks.length}`);
-    await runRipgrep(patternChunks[index], files, handleLine);
+    await runRipgrep(patternChunks[index], files, handleOnce);
   }
+  console.log(`  ${label} rows skipped as cross-chunk duplicates: ${duplicateLines}`);
 }
 
 function buildEntityCommitteeMap(entities, ids) {
