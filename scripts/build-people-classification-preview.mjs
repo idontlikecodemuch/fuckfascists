@@ -16,6 +16,7 @@ import { findLatestReport, replaceJsonSuffix } from './lib/data-classification/r
 import { REPORTS_DIR } from './lib/paths.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.join(__dirname, '..');
 const PEOPLE_PATH = path.join(__dirname, '../assets/data/people.json');
 const COMMITTEE_REPORT_PREFIX = 'committee-beneficiary-classification-';
 const INHERENTLY_PARTISAN_REPORT_PREFIX = 'inherently-partisan-staging-';
@@ -27,6 +28,18 @@ const SPOTLIGHT_IDS = [
   'miriam-adelson',
   'michael-r-bloomberg',
 ];
+
+// Source paths land in people.json _meta, which ships to users. Record them
+// repo-relative, or by basename when the file lives outside the repo (bulk
+// reports may sit on another drive), so no machine path is ever published.
+function portableSourcePath(filePath) {
+  if (!filePath) return filePath;
+  const relative = path.relative(REPO_ROOT, filePath);
+  if (relative && !relative.startsWith('..') && !path.isAbsolute(relative)) {
+    return relative.split(path.sep).join('/');
+  }
+  return path.basename(filePath);
+}
 
 function partyCodeForBucket(value) {
   if (value === 'R') return 'REP';
@@ -745,9 +758,9 @@ async function main() {
     ...(peopleDocument.meta ?? {}),
     updatedAt: generatedAt,
     classificationPreviewGeneratedAt: generatedAt,
-    classificationPreviewSourcePeople: args.people,
-    classificationPreviewSourceCommitteeReport: committeeReportPath,
-    classificationPreviewSourceInherentlyPartisanReport: inherentlyPartisanReportPath,
+    classificationPreviewSourcePeople: portableSourcePath(args.people),
+    classificationPreviewSourceCommitteeReport: portableSourcePath(committeeReportPath),
+    classificationPreviewSourceInherentlyPartisanReport: portableSourcePath(inherentlyPartisanReportPath),
     classificationPreviewPeopleAffected: new Set([
       ...reclassifiedPeopleIds,
       ...addedPeopleIds,

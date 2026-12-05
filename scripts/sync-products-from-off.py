@@ -26,6 +26,17 @@ DEFAULT_CHECKPOINT_PATH = DEFAULT_CHECKPOINT_DIR / "products-off-sync.checkpoint
 DEFAULT_SNAPSHOT_PATH = DEFAULT_CHECKPOINT_DIR / "products-off-sync.partial.json"
 DEFAULT_RESULTS_PATH = DEFAULT_CHECKPOINT_DIR / "products-off-sync.results.json"
 
+
+def portable_path(path: Path) -> str:
+    """Path for files that ship (products.json): repo-relative inside the repo,
+    basename outside it, so no maintainer machine path is ever published."""
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return resolved.name
+
+
 DEFAULT_EXACT_PRODUCT_LIMIT = 1000
 EXACT_PRODUCT_POOL_LIMIT = 5000
 EXACT_PRODUCTS_PER_PRODUCER = 60
@@ -655,6 +666,8 @@ def checkpoint_payload(
         "version": 1,
         "status": status,
         "updatedAt": utc_now(),
+        # Absolute on purpose: local-only (gitignored) checkpoint, and the resume
+        # key compared in load_checkpoint_payload(). Never copy it into products.json.
         "archivePath": str(archive_path),
         "archiveSize": archive_size,
         "offset": offset,
@@ -1040,7 +1053,7 @@ def build_products_snapshot(
     meta["lastUpdated"] = datetime.now().date().isoformat()
     meta["syncCheckpoint"] = {
         "partial": partial,
-        "archivePath": str(archive_path),
+        "archivePath": portable_path(archive_path),
         "scanOffset": scan_offset,
         "documentsScanned": documents_scanned,
         "updatedAt": utc_now(),
